@@ -1,4 +1,3 @@
-<!-- CARTES STATUT (tu gardes ton code) -->
 <div class="statut-container">
   <div *ngFor="let statut of statuts" class="statut-card"
     [class.active]="statutSelectionne === statut"
@@ -10,10 +9,10 @@
 
 <!-- FILTRES -->
 <div class="filtres">
-  <input type="text" [(ngModel)]="recherche" placeholder="🔍 Rechercher une tâche...">
+  <input type="text" [(ngModel)]="recherche" (ngModelChange)="pageActuelle = 1" placeholder="🔍 Rechercher une tâche...">
 
   <!-- UTILISATEUR -->
-  <select [(ngModel)]="filtreUtilisateur">
+  <select [(ngModel)]="filtreUtilisateur" (ngModelChange)="pageActuelle = 1">
     <option value="">Tous les utilisateurs</option>
     <option *ngFor="let u of personne" [value]="u.id">
       {{ u.prenoms }} {{ u.nom }}
@@ -21,13 +20,13 @@
   </select>
 
   <!-- TYPE -->
-  <select [(ngModel)]="filtreType">
+  <select [(ngModel)]="filtreType" (ngModelChange)="pageActuelle = 1">
     <option value="">Tous les types</option>
     <option *ngFor="let t of typeTaches" [value]="t">{{ t }}</option>
   </select>
 
   <!-- PRIORITE / ETAT -->
-  <select [(ngModel)]="filtrePriorite">
+  <select [(ngModel)]="filtrePriorite" (ngModelChange)="pageActuelle = 1">
     <option value="">Toutes les priorités</option>
     <option *ngFor="let p of priorites" [value]="p">{{ p }}</option>
   </select>
@@ -52,7 +51,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let t of tachesFiltrees">
+      <tr *ngFor="let t of tachesPaginees">
         <td><strong>{{ t.titre }}</strong></td>
         <td>{{ t.description }}</td>
         <td>{{ getNomUtilisateur(t) }}</td>
@@ -71,7 +70,7 @@
         <td>{{ t.dateFin | date:'dd/MM/yyyy HH:mm' }}</td>
         <td>
           <div class="actions-content" (click)="$event.stopPropagation()">
-            <button class="btn-view" (click)="selectTache(t.id)" title="Voir">
+            <button [routerLink]="['/taches', t.id, 'rapport']" class="btn btn-primary" title="Faire un rapport">
               <i class="bi bi-eye"></i>
             </button>
             <button class="btn-assign" (click)="ouvrirModalAttribution(t)" title="Attribuer">
@@ -89,6 +88,27 @@
   <p *ngIf="tachesFiltrees.length === 0" class="empty">
     Aucune tâche trouvée avec ces filtres.
   </p>
+
+  <div *ngIf="totalPages > 1" class="pagination">
+    <button (click)="changerPage(pageActuelle - 1)" [disabled]="pageActuelle === 1" class="btn-page">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <button *ngFor="let p of pages"
+      (click)="changerPage(p)"
+      [class.active]="p === pageActuelle"
+      class="btn-page">
+      {{ p }}
+    </button>
+
+    <button (click)="changerPage(pageActuelle + 1)" [disabled]="pageActuelle === totalPages" class="btn-page">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+
+    <span class="info-page">
+      Page {{ pageActuelle }} / {{ totalPages }} - {{ tachesFiltrees.length }} tâche(s)
+    </span>
+  </div>
 </div>
 
 <!-- MODALE ATTRIBUTION -->

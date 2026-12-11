@@ -15,8 +15,11 @@
       </div>
       <div class="field">
         <span class="icon"><i class="bi bi-lock"></i></span>
-        <input type="motDePasse" placeholder="S'aisissez votre motDePasse" name="motDePasse"
+        <input type="password" placeholder="S'aisissez votre motDePasse" name="motDePasse"
                [(ngModel)]="loginRequest.motDePasse" required />
+      </div>
+      <div class="forgot-row">
+        <a routerLink="/forgot-password">Mot de passe oublié ?</a>
       </div>
 
       <button type="submit" class="btn-gradient">Login</button>

@@ -1,1 +1,52 @@
-<p>statistique works!</p>
+<div class="stat-page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2><i class="bi bi-bar-chart"></i> Statistiques des Tâches</h2>
+    <p>{{ total }} tâches au total</p>
+  </div>
+
+  <!-- 5 CARTES KPI - générées depuis ton statutsConfig -->
+  <div class="kpi-grid">
+    <div class="kpi-card" *ngFor="let c of statutsConfig" [style.border-top-color]="c.color">
+      <span class="kpi-icon" [style.background]="c.bg" [style.color]="c.color">
+        <i class="bi" [ngClass]="c.icon"></i>
+      </span>
+      <div>
+        <h3>{{ stats[c.statut] }}</h3>
+        <p>{{ c.label }}</p>
+        <!-- ✅ Ton getPourcentage(val: number) attend un nombre, donc on lui passe stats[c.statut] -->
+        <small>{{ getPourcentage(stats[c.statut]) }}%</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRAPHIQUES -->
+  <div class="charts-grid">
+
+    <!-- 1. DIAGRAMME CIRCULAIRE -->
+    <div class="chart-card">
+      <h4><i class="bi bi-pie-chart"></i> Répartition - Diagramme Circulaire</h4>
+      <div class="chart-wrap">
+        <canvas #pieCanvas></canvas>
+      </div>
+      <!-- Légende manuelle en dessous, au cas où -->
+      <div class="legend-list">
+        <div class="legend-item" *ngFor="let c of statutsConfig">
+          <span class="dot" [style.background]="c.color"></span>
+          {{ c.label }} : <strong>{{ stats[c.statut] }}</strong>
+          <span class="pct">({{ getPourcentage(stats[c.statut]) }}%)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. HISTOGRAMME -->
+    <div class="chart-card">
+      <h4><i class="bi bi-bar-chart-fill"></i> Nombre par Statut - Histogramme</h4>
+      <div class="chart-wrap">
+        <canvas #barCanvas></canvas>
+      </div>
+    </div>
+
+  </div>
+</div>

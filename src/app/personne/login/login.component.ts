@@ -4,6 +4,7 @@ import { AuthResponse, LoginRequest } from '../../core/dtos/personne.dto';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { TokenServiceService } from '../../services/token-service.service';
 
 @Component({
   selector: 'app-login',
@@ -18,7 +19,11 @@ export class LoginComponent {
   error = '';
   showPassword: boolean = false;
 
-  constructor(private authService: PersonneService, private router: Router) {}
+  constructor(
+    private authService: PersonneService, 
+    private router: Router,
+    private tokenService: TokenServiceService
+  ) {}
 
   togglePassword() {
     this.showPassword = !this.showPassword;
@@ -28,10 +33,13 @@ export class LoginComponent {
     this.authService.connexion(this.loginRequest).subscribe({
       next: (res: AuthResponse) => {
         console.log('LOGIN RESPONSE', res);
-        localStorage.setItem('token', res.token);
-
-        console.log('APRES SETITEM =', localStorage.getItem('token'));
-        console.log('TOUTES LES CLES =', Object.keys(localStorage));
+        this.tokenService.setToken(res.token);
+        this.tokenService.setUser({
+          personneId: res.personneId,
+          nom: res.nom,
+          prenoms: res.prenoms, 
+          profils: res.profils
+        });
         this.router.navigate(['/dashboard'])
       },
       error: () => this.error = 'Email ou mot de passe incorrecte'

@@ -1,0 +1,73 @@
+<!-- creer-rapport.component.html -->
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header">
+      <h4>Créer un rapport</h4>
+      <p *ngIf="tacheTitre" class="text-muted mb-0">Pour la tâche : <b>{{ tacheTitre }}</b></p>
+      <p *ngIf="!tacheTitre && tacheId" class="text-muted mb-0">Tâche : {{ tacheId }}</p>
+    </div>
+
+    <div class="card-body">
+      <!-- ✅ Messages comme dans ton Profil -->
+      <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+      <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <!-- Titre -->
+        <div class="mb-3">
+          <label class="form-label">Titre *</label>
+          <input type="text" class="form-control" formControlName="titre"
+                 placeholder="Ex: Rapport de fin de tâche - Nettoyage"
+                 [class.is-invalid]="titre?.invalid && titre?.touched" />
+          <div *ngIf="titre?.invalid && titre?.touched" class="invalid-feedback">
+            <span *ngIf="titre?.errors?.['required']">Le titre est obligatoire.</span>
+            <span *ngIf="titre?.errors?.['maxlength']">Le titre ne doit pas dépasser 200 caractères.</span>
+          </div>
+        </div>
+
+        <!-- Contenu -->
+        <div class="mb-3">
+          <label class="form-label">Contenu *</label>
+          <textarea class="form-control" formControlName="contenu" rows="8"
+                    placeholder="Décris ce que tu as fait, les difficultés, les résultats..."
+                    [class.is-invalid]="contenu?.invalid && contenu?.touched"></textarea>
+          <div *ngIf="contenu?.invalid && contenu?.touched" class="invalid-feedback">
+            <span *ngIf="contenu?.errors?.['required']">Le contenu est obligatoire.</span>
+            <span *ngIf="contenu?.errors?.['minlength']">Le contenu doit faire au moins 10 caractères.</span>
+          </div>
+        </div>
+
+        <!-- ✅ tacheId est caché, l'utilisateur ne le modifie pas -->
+        <input type="hidden" formControlName="tacheId" />
+        <div *ngIf="!tacheId" class="alert alert-danger">
+          ⚠️ Aucune tâche sélectionnée ! Tu dois passer par la liste des tâches et cliquer sur "Faire un rapport".
+          <br>
+          <a routerLink="/taches/liste">Retour à la liste des tâches</a>
+        </div>
+
+        <!-- BLOC SIGNATURE -->
+        <div class="bloc-signature-form">
+          <label>Nom du signataire</label>
+          <input formControlName="nomSignataire" placeholder="Ex: Ibrahima Dia">
+
+          <label>Signature</label>
+          <app-signature-pad (signatureChange)="onSignatureChange($event)"></app-signature-pad>
+        </div>  
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+            {{ isLoading ? 'Envoi en cours...' : 'Envoyer le rapport' }}
+          </button>
+          <button type="button" class="btn btn-secondary" routerLink="/rapports/mes-rapports">Annuler</button>
+        </div>
+
+        <small class="text-muted d-block mt-2">
+          Ton rapport sera envoyé avec le statut <b>SOUMIS</b> et l'admin le validera ou demandera une correction.
+        </small>
+
+      </form>
+    </div>
+  </div>
+</div>

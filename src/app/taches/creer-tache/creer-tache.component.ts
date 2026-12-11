@@ -37,10 +37,10 @@ export class CreerTacheComponent implements OnInit{
       dateDebut: ['', Validators.required],
       dateFin: [''],
       priorite: ['BASSE', Validators.required],
-      statut: ['EN_ATTENTE', Validators.required],
-      assignedId: [''],
+      // statut: ['EN_ATTENTE', Validators.required],
+      // assignedId: [''],
       categorieId: ['', Validators.required],
-      typeTache: ['ACTIVITE_DECLAREE', Validators.required],
+      //typeTache: ['ACTIVITE_DECLAREE', Validators.required],
     });
 
     this.categorieService.listerCategories().subscribe({

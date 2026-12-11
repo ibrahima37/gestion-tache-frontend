@@ -1,0 +1,62 @@
+.signature-box {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  width: 100%;
+
+  canvas {
+    display: block;
+    height: 180px !important; 
+    touch-action: none;
+    cursor: crosshair;
+    background: #fff;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+
+    button {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #334155;
+
+      &:hover {
+        background: #e2e8f0;
+      }
+    }
+
+    small {
+      color: #64748b;
+      font-size: 0.8rem;
+    }
+  }
+}
+
+.preview-box {
+  margin-top: 8px;
+  text-align: center;
+
+  small {
+    display: block;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+
+  img {
+    width: 220px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+  }
+}

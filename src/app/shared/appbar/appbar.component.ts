@@ -3,27 +3,38 @@ import { PersonneService } from '../../services/personne.service';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { DrawerComponent } from '../drawer/drawer.component';
+import { TokenServiceService } from '../../services/token-service.service';
+import { HeaderComponent } from '../header/header.component';
 
 @Component({
   selector: 'app-appbar',
   standalone: true,
-  imports: [CommonModule, DrawerComponent],
+  imports: [CommonModule, DrawerComponent, HeaderComponent],
   templateUrl: './appbar.component.html',
   styleUrls: ['./appbar.component.scss']
 })
 export class AppbarComponent implements OnInit{
 
   isDrawerOpen = false;
+  prenomNom: string = '';
   username: string = '';
 
-  constructor(private personneService: PersonneService, private router: Router){
-    // Récupère le nom depuis le token JWT
-    const token = localStorage.getItem('token');
-    if (token) {
-      try {
-        const payload = JSON.parse(atob(token.split('.')[1]));
-        this.username = payload.sub || payload.username || payload.email || '';
-      } catch {}
+  constructor(private tokenService: TokenServiceService, private router: Router){}
+
+  ngOnInit(): void {
+    const user = this.tokenService.getUser();
+    if (user) {
+      this.username = user.email ?? '';
+      this.prenomNom = `${user.prenoms ?? ''} ${user.nom ?? ''}`.trim();
+    }
+
+    // 2. Si pas d'user en localStorage, essaie de décoder le token
+    if (!this.prenomNom) {
+      const payload = this.tokenService.getPayload();
+      if (payload) {
+        this.prenomNom = `${payload.prenoms ?? payload.prenom ?? ''} ${payload.nom ?? ''}`.trim();
+        this.username = payload.sub ?? payload.email ?? '';
+      }
     }
   }
 
@@ -36,11 +47,7 @@ export class AppbarComponent implements OnInit{
   }
 
   logout() {
-    localStorage.removeItem('token');
+    this.tokenService.clear();
     this.router.navigate(['/login']);
-  }
-
-  ngOnInit(): void {
-    
   }
 }

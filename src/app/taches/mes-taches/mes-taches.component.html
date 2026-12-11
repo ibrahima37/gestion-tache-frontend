@@ -1,0 +1,101 @@
+<div class="statut-container">
+  <div *ngFor="let statut of statuts" class="statut-card"
+    [class.active]="statutSelectionne === statut"
+    (click)="choisirStatut(statut)">
+    <span class="nombre">{{ compter(statut) }}</span>
+    <span class="label">{{ statut }}</span>
+  </div>
+</div>
+
+<!-- FILTRES -->
+<div class="filtres">
+  <input type="text" [(ngModel)]="recherche" (ngModelChange)="pageActuelle = 1" placeholder="🔍 Rechercher une tâche...">
+
+  <!-- TYPE -->
+  <select [(ngModel)]="filtreType" (ngModelChange)="pageActuelle = 1">
+    <option value="">Tous les types</option>
+    <option *ngFor="let t of typeTaches" [value]="t">{{ t }}</option>
+  </select>
+
+  <!-- PRIORITE / ETAT -->
+  <select [(ngModel)]="filtrePriorite" (ngModelChange)="pageActuelle = 1">
+    <option value="">Toutes les priorités</option>
+    <option *ngFor="let p of priorites" [value]="p">{{ p }}</option>
+  </select>
+
+  <button (click)="resetFiltres()">Réinitialiser</button>
+</div>
+
+<!-- TABLEAU -->
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Titre</th>
+        <th>Description</th>
+        <th>Utilisateur</th>
+        <th>Type</th>
+        <th>Statut</th>
+        <th>Priorité</th>
+        <th>Date Début</th>
+        <th>Date Fin</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of tachesPaginees">
+        <td><strong>{{ t.titre }}</strong></td>
+        <td>{{ t.description }}</td>
+        <td>{{ getNomUtilisateur(t) }}</td>
+        <td><span class="badge type">{{ t.typeTache }}</span></td>
+        <td>
+          <span class="badge" [ngClass]="t.statut">
+            {{ t.statut }}
+          </span>
+        </td>
+        <td>
+          <span class="badge" [ngClass]="t.priorite">
+            {{ t.priorite }}
+          </span>
+        </td>
+        <td>{{ t.dateDebut | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ t.dateFin | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>
+          <div class="actions-content" (click)="$event.stopPropagation()">
+            <button [routerLink]="['/taches', t.id, 'rapport']" class="btn btn-primary" title="Faire un rapport">
+              <i class="bi bi-eye"></i>
+            </button>
+            <button class="btn-delete" (click)="demanderSuppression(t)" title="Supprimer">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="tachesFiltrees.length === 0" class="empty">
+    Aucune tâche trouvée avec ces filtres.
+  </p>
+
+  <div *ngIf="totalPages > 1" class="pagination">
+    <button (click)="changerPage(pageActuelle - 1)" [disabled]="pageActuelle === 1" class="btn-page">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <button *ngFor="let p of pages"
+      (click)="changerPage(p)"
+      [class.active]="p === pageActuelle"
+      class="btn-page">
+      {{ p }}
+    </button>
+
+    <button (click)="changerPage(pageActuelle + 1)" [disabled]="pageActuelle === totalPages" class="btn-page">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+
+    <span class="info-page">
+      Page {{ pageActuelle }} / {{ totalPages }} - {{ tachesFiltrees.length }} tâche(s)
+    </span>
+  </div>
+</div>

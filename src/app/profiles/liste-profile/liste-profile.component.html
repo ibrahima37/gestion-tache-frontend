@@ -1,1 +1,123 @@
-<p>liste-profile works!</p>
+<div class="auth-page">
+  <div class="auth-card list-card">
+
+    <div class="avatar">
+      <i class="bi bi-person-badge"></i>
+    </div>
+
+    <h2 class="title">
+      <i class="bi bi-list-ul"></i> Liste des profiles
+    </h2>
+    <p class="subtitle">{{ profiles.length }} profile(s) trouvée(s)</p>
+
+    <div class="header-actions">
+      <button class="btn-gradient" [routerLink]="['/profile/creer']">
+        <i class="bi bi-plus-circle"></i> Nouvelle profile
+      </button>
+    </div>
+
+    <!-- Si aucune catégorie -->
+    <div class="empty" *ngIf="profiles.length === 0">
+      <i class="bi bi-inbox"></i>
+      <p>Aucune profile trouvée</p>
+      <span>Crée votre premiere profile pour commencer</span>
+    </div>
+
+    <!-- Tableau -->
+    <div class="table-wrap" *ngIf="profiles.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th><i class="bi bi-tag"></i> Nom Profiles </th>
+            <th><i class="bi bi-tag"></i> Description </th>
+            <th><i class="bi bi-tag"></i> Droits </th>
+            <th><i class="bi bi-gear"></i> Actions </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let profil of profiles" (click)="selectProfile(profil.id)">
+            <td>
+              <div class="nom-content">
+                {{ profil.nomProfil }}
+              </div>
+            </td>
+            <td>
+              <div class="description-content">
+                {{ profil.description }}
+              </div>
+            </td>
+            <td>
+              <div class="droits-list">
+                <span class="droit-badge" *ngFor="let droit of profil.droits">
+                  {{ droit.code }}
+                </span>
+                <span class="no-droit" *ngIf="!profil.droits || profil.droits.length === 0">
+                  Aucun droit
+                </span>
+              </div>
+            </td>
+            <td>
+              <div class="actions-content" (click)="$event.stopPropagation()">
+                <button class="btn-assign" (click)="ouvrirModalAttribution(profil)" title="Attribuer">
+                  <i class="bi bi-person-check"></i>
+                </button>
+                <button class="btn-delete" (click)="demanderSuppression(profil)" title="Supprimer">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+<div class="modal-overlay" *ngIf="profileAAttribuer" (click)="fermerModalAttribution()">
+   <div class="modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-icon assign">
+      <i class="bi bi-person-check"></i>
+    </div>
+    <h3>Attribuer le profile</h3>
+    <p>Attribuer <b>{{ profileAAttribuer.nomProfil }}</b> à :</p>
+
+    <select [(ngModel)]="personneSelectionnee" class="select-modal">
+      <option value="">-- Choisir une personne --</option>
+      <option *ngFor="let p of personnes" [value]="p.id">
+        {{ p.prenoms }} {{ p.nom }}
+      </option>
+    </select>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="fermerModalAttribution()">Annuler</button>
+      <button class="btn-confirm-assign"
+        (click)="confirmerAttribution()"
+        [disabled]="!personneSelectionnee">
+        Attribuer
+      </button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- MODALE CONFIRMATION -->
+  <div class="modal-overlay" *ngIf="showConfirm" (click)="annulerSuppression()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-icon">
+        <i class="bi bi-exclamation-triangle"></i>
+      </div>
+      <h3>Supprimer cette profile?</h3>
+      <p>
+        Tu es sur le point de supprimer <b>"{{ profileAsupprimer?.nomProfil }}"</b>.<br>
+        Cette action est irréversible.
+      </p>
+      <div class="modal-actions">
+        <button class="btn-cancel" (click)="annulerSuppression()">
+          <i class="bi bi-x-circle"></i> Annuler
+        </button>
+        <button class="btn-confirm-delete" (click)="confirmerSuppression()">
+          <i class="bi bi-trash"></i> Oui, supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

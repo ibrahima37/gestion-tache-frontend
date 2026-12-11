@@ -16,7 +16,10 @@
     <div class="menu-group">
       <a (click)="toggleDropdown('categories')">
         <i class="bi bi-tags"></i> Catégories
-        <span class="arrow">{{ isDropdownOpen['categories'] ? '▲' : '▼' }}</span>
+        <span class="arrow">
+          <i *ngIf="isDropdownOpen['categories']" class="bi bi-chevron-up"></i>
+          <i *ngIf="!isDropdownOpen['categories']" class="bi bi-chevron-down"></i>
+        </span> 
       </a>
       <div class="submenu" *ngIf="isDropdownOpen['categories']">
         <a (click)="navigateTo('/categories/liste')"><i class="bi bi-list-task"></i> Liste catégories</a>
@@ -28,7 +31,10 @@
     <div class="menu-group">
       <a (click)="toggleDropdown('taches')">
         <i class="bi bi-list-task"></i> Tâches
-        <span class="arrow">{{ isDropdownOpen['taches'] ? '▲' : '▼' }}</span>
+        <span class="arrow">
+          <i *ngIf="isDropdownOpen['taches']" class="bi bi-chevron-up"></i>
+          <i *ngIf="!isDropdownOpen['taches']" class="bi bi-chevron-down"></i>
+        </span>
       </a>
       <div class="submenu" *ngIf="isDropdownOpen['taches']">
         <a (click)="navigateTo('/taches/liste')"><i class="bi bi-list-task"></i> Liste tâches</a>
@@ -37,11 +43,30 @@
       </div>
     </div>
 
+    <!-- Rapports -->
+    <div class="menu-group">
+      <a (click)="toggleDropdown('rapports')">
+        <i class="bi bi-list-task"></i> Rapports
+        <span class="arrow">
+          <i *ngIf="isDropdownOpen['rapports']" class="bi bi-chevron-up"></i>
+          <i *ngIf="!isDropdownOpen['rapports']" class="bi bi-chevron-down"></i>
+        </span>
+      </a>
+      <div class="submenu" *ngIf="isDropdownOpen['rapports']">
+        <a (click)="navigateTo('/rapports/liste')"><i class="bi bi-list-task"></i> Liste Rapport</a>
+        <a (click)="navigateTo('/rapports/creer')"><i class="bi bi-plus-circle"></i> Nouvelle rapport</a>
+        <a (click)="navigateTo('rappots/mes-rapports')"><i class="bi bi-plus-circle"></i> Mes Rapports</a>
+      </div>
+    </div>
+
     <!-- Personnes -->
     <div class="menu-group">
       <a (click)="toggleDropdown('personnes')">
         <i class="bi bi-people"></i> Personnes
-        <span class="arrow">{{ isDropdownOpen['personnes'] ? '▲' : '▼' }}</span>
+        <span class="arrow">
+          <i *ngIf="isDropdownOpen['personnes']" class="bi bi-chevron-up"></i>
+          <i *ngIf="!isDropdownOpen['personnes']" class="bi bi-chevron-down"></i>
+        </span>
       </a>
       <div class="submenu" *ngIf="isDropdownOpen['personnes']">
         <a (click)="navigateTo('/personnes/liste')"><i class="bi bi-people"></i> Liste personne</a>
@@ -52,12 +77,16 @@
     <div class="menu-group">
       <a (click)="toggleDropdown('profiles')">
         <i class="bi bi-people"></i> Profiles
-        <span class="arrow">{{ isDropdownOpen['profiles'] ? '▲' : '▼' }}</span>
+        <span class="arrow">
+          <i *ngIf="isDropdownOpen['profiles']" class="bi bi-chevron-up"></i>
+          <i *ngIf="!isDropdownOpen['profiles']" class="bi bi-chevron-down"></i>
+        </span>
       </a>
       <div class="submenu" *ngIf="isDropdownOpen['profiles']">
         <a (click)="navigateTo('/profile/liste')"><i class="bi bi-people"></i> Liste profiles</a>
         <a (click)="navigateTo('/profile/creer')"><i class="bi bi-person-plus"></i> Ajouter profile</a>
         <a (click)="navigateTo('/profile/profile')"><i class="bi bi-person-check"></i> Attribuer profile</a>
+        <a (click)="navigateTo('/reset-password')"><i class="bi bi-person-check"></i> Rénitialiser password</a>
       </div>
     </div>
 

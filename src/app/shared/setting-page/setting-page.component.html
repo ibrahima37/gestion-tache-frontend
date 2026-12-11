@@ -1,1 +1,91 @@
-<p>setting-page works!</p>
+<div class="settings-page">
+  <div class="header">
+    <div>
+      <h2><i class="bi bi-shield-lock"></i> Paramètres - Droits d'accès</h2>
+      <p>Définis ce que chaque profil peut faire dans l'application. L'attribution aux utilisateurs se fait dans la liste des profils.</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-add-droit" (click)="ouvrirModaleAjout()">
+        <i class="bi bi-plus-circle"></i> Ajouter un droit
+      </button>
+      <button class="btn-save-all" (click)="sauvegarderTout()" [disabled]="isSaving">
+        <i class="bi bi-check-all"></i> {{ isSaving ? 'Enregistrement...' : 'Tout enregistrer' }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="message" class="alert-success">{{ message }}</div>
+  <div *ngIf="isLoading" class="loading">Chargement des profils...</div>
+
+  <div class="profiles-grid" *ngIf="!isLoading">
+    <div class="profile-card" *ngFor="let profile of profiles">
+      <div class="profile-header">
+        <div class="profile-info">
+          <span class="profile-avatar">{{ profile.nomProfil.charAt(0) }}</span>
+          <div>
+            <h3>{{ profile.nomProfil }}</h3>
+            <small>{{ profile.description || 'Aucune description' }}</small>
+            <small class="count">{{ profile.droits.length }} / {{ tousLesDroits.length }} droits • {{ profile.utilisateursCount || 0 }} utilisateur(s)</small>
+          </div>
+        </div>
+        <button class="btn-toggle" (click)="toggleTousLesDroits(profile)">
+          {{ profile.droits.length === tousLesDroits.length ? 'Tout retirer' : 'Tout cocher' }}
+        </button>
+      </div>
+
+      <div class="droits-group" *ngFor="let groupe of droitsGroupes">
+        <h4><i class="bi" [ngClass]="groupe.icon"></i> {{ groupe.titre }}</h4>
+        <div class="droits-list">
+          <label class="droit-item" *ngFor="let d of groupe.droits" [class.checked]="hasDroit(profile, d.code)" [class.nouveau]="d.isNouveau">
+            <input type="checkbox"
+                   [checked]="hasDroit(profile, d.code)"
+                   (change)="toggleDroit(profile, d.code)">
+            <span class="checkmark"><i class="bi bi-check"></i></span>
+            <span>{{ d.label }}</span>
+            <small class="code">{{ d.code }}</small>
+            <span *ngIf="d.isNouveau" class="badge-nouveau">NOUVEAU</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn-save" (click)="sauvegarder(profile)">
+        <i class="bi bi-save"></i> Enregistrer {{ profile.nomProfil }}
+      </button>
+    </div>
+  </div>
+
+  <!-- ✅ MODALE AJOUT DROIT -->
+  <div class="modal-overlay" *ngIf="showModalAjout" (click)="fermerModaleAjout()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3><i class="bi bi-plus-circle"></i> Ajouter un nouveau droit</h3>
+        <button class="btn-close" (click)="fermerModaleAjout()">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-info">Le droit sera créé en base et apparaîtra aussitôt dans tous les profils pour être coché / décoché.</p>
+
+        <label>Code du droit *</label>
+        <input type="text"
+               [(ngModel)]="nouveauDroit.code"
+               placeholder="Ex: EXPORTER_RAPPORT"
+               (input)="nouveauDroit.code = nouveauDroit.code.toUpperCase()" 
+               class="form-control mb-2"/>
+        <small>En MAJUSCULES, avec des _ . Ex: VOIR_RAPPORTS_PDF</small>
+
+        <label>Libellé affiché</label>
+        <input type="text"
+               [(ngModel)]="nouveauDroit.libelle"
+               placeholder="Ex: Exporter un rapport en PDF" 
+               class="form-control mb-2"/>
+
+        <div *ngIf="erreurCreation" class="alert-error">{{ erreurCreation }}</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="fermerModaleAjout()">Annuler</button>
+        <button class="btn-confirm" (click)="creerDroit()" [disabled]="isCreatingDroit">
+          {{ isCreatingDroit ? 'Création...' : 'Créer le droit' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

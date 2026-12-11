@@ -1,0 +1,138 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header">
+      <h4>Liste de mes rapports</h4>
+      <p class="text-muted mb-0">{{ mesRapports.length }} rapport(s) trouvé(s)</p>
+    </div>
+
+    <div class="card-body p-0">
+      <div *ngIf="mesRapports.length === 0" class="p-4 text-center text-muted">
+        Aucun rapport pour le moment.
+      </div>
+
+      <div *ngIf="mesRapports.length > 0" class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>Titre Rapport</th>
+              <th>Titre Tâche</th>
+              <th>Personne</th>
+              <th>Contenu</th>
+              <th>Statut</th>
+              <th>Retour Admin</th>
+              <th>Signature</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let rapport of mesRapports">
+              <td><b>{{ rapport.titre }}</b></td>
+
+              <td>{{ rapport.tacheTitre || '—' }}</td>
+
+              <td>{{ rapport.auteurPrenom }} {{ rapport.auteurNom }}</td>
+
+              <td class="contenu-cell" [title]="rapport.contenu">
+                {{ rapport.contenu | slice:0:80 }}{{ rapport.contenu.length > 80 ? '...' : '' }}
+              </td>
+ 
+              <td>
+                <span *ngIf="rapport.statut === statutRapport.SOUMIS" class="badge bg-warning">SOUMIS</span>
+                <span *ngIf="rapport.statut === statutRapport.VALIDE" class="badge bg-success">VALIDÉ</span>
+                <span *ngIf="rapport.statut === statutRapport.A_CORRIGER" class="badge bg-danger">À CORRIGER</span>
+              </td>
+
+              <td>{{ rapport.retourAdmin || '—' }}</td>
+
+              <td class="signature-cell">
+                <!-- Cas 1 : Vraie signature dessinée (Base64 image) -->
+                <img *ngIf="rapport.signatureSafe"
+                    [src]="rapport.signatureSafe"
+                    [alt]="'Signature de ' + rapport.nomSignataire"
+                    class="img-signature-mini"
+                    (click)="ouvrirSignature(rapport)"
+                    title="Cliquer pour agrandir">
+
+                <!-- Cas 2 : Signature texte (nom tapé) -->
+                <div *ngIf="rapport.signature && !rapport.signature.startsWith('data:image')"
+                    class="signature-texte-mini"
+                    (click)="ouvrirSignature(rapport)">
+                  {{ rapport.signature }}
+                </div>
+
+                <!-- Cas 3 : Pas de signature, mais nom présent -->
+                <div *ngIf="!rapport.signature && rapport.nomSignataire"
+                    class="signature-texte-mini">
+                  {{ rapport.nomSignataire }}
+                </div>
+
+                <!-- Cas 4 : Rien du tout -->
+                <span *ngIf="!rapport.signature && !rapport.nomSignataire" class="text-muted">—</span>
+
+                <!-- Nom + date sous la signature -->
+                <small *ngIf="rapport.nomSignataire" class="d-block text-muted nom-signataire">
+                  {{ rapport.nomSignataire }}
+                </small>
+                <small *ngIf="rapport.dateSignature" class="d-block text-muted date-signature">
+                  {{ rapport.dateSignature | date:'dd/MM/yyyy' }}
+                </small>
+              </td>
+
+              <td>
+                <button *ngIf="rapport.statut !== statutRapport.A_CORRIGER" class="action-cell"
+                    (click)="ouvrirModification(rapport)" 
+                    class="btn btn-primary btn-sm"
+                    title="Modifier et renvoyer">
+                    <i class="bi bi-pencil-square"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="rapportEnCoursModification" class="modal-coverly">
+            <div class="modal-card">
+                <h3>Corriger mon rapport</h3>
+                <p class="text-danger"><b>Retour admin :</b> {{ rapportEnCoursModification.retourAdmin}}<p>
+
+                <label>Titre</label>
+                <input [(ngModel)] = "titreModifie" class="form-control mb-2">
+
+                <label>Contenu</label>
+                <textarea [(ngModel)] = "contenuModifie" rows="6" class="form-control mb-3"></textarea>
+
+                <div class="d-flex gap-2">
+                    <button (click)="annulerModification()" class="btn btn-secondary">Annuler</button>
+                    <button (click)="enregistreModification()" class="btn btn-success">
+                        <i class="bi bi-send-fill"></i> Renvoyer à l'admin
+                    </button>
+                </div>
+            </div>
+        </div>
+      </div>
+
+      <!-- MODAL AGRANDIR SIGNATURE -->
+      <div *ngIf="signatureSelectionnee" class="modal-backdrop-custom" (click)="fermerSignature()">
+        <div class="modal-signature" (click)="$event.stopPropagation()">
+          <button class="btn-close-custom" (click)="fermerSignature()">✕</button>
+          <h6>Signature de {{ signatureSelectionnee.nomSignataire || signatureSelectionnee.auteurPrenom + ' ' + signatureSelectionnee.auteurNom }}</h6>
+          <p class="text-muted small">Rapport : {{ signatureSelectionnee.titre }}</p>
+
+          <img *ngIf="signatureSelectionnee.signatureSafe"
+              [src]="signatureSelectionnee.signatureSafe"
+              class="img-signature-grand">
+
+          <div *ngIf="signatureSelectionnee.signature && !signatureSelectionnee.signature.startsWith('data:image')"
+              class="signature-texte-grand">
+            {{ signatureSelectionnee.signature }}
+          </div>
+
+          <p class="mt-3 mb-0"><b>{{ signatureSelectionnee.nomSignataire }}</b></p>
+          <small class="text-muted" *ngIf="signatureSelectionnee.dateSignature">
+            Signé le {{ signatureSelectionnee.dateSignature | date:'dd/MM/yyyy à HH:mm' }}
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

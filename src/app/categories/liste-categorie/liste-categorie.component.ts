@@ -1,7 +1,7 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, PLATFORM_ID, Inject } from '@angular/core';
 import { CategorieDto } from '../../core/dtos/categorie.dto';
 import { CategorieService } from '../../services/categorie.service';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -19,10 +19,15 @@ export class ListeCategorieComponent implements OnInit{
   categories: CategorieDto[] = [];
   @Output() categorieSelected = new EventEmitter<string>();
 
-  constructor(private categorieService: CategorieService) {}
+  private isBrowser: boolean;
+
+  constructor(
+    @Inject(PLATFORM_ID) platformId: Object,
+    private categorieService: CategorieService
+  ) {this.isBrowser = isPlatformBrowser(platformId);}
 
   ngOnInit(): void {
-     console.log('TOKEN AVANT APPEL =', localStorage.getItem('token'));
+    if (!this.isBrowser) return;
     this.listerCategories();
   }
 

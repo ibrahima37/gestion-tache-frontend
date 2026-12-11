@@ -1,0 +1,398 @@
+$primary: #0ea5e9;
+$success: #22c55e;
+$warning: #f59e0b;
+$danger: #ef4444;
+$border: #e2e8f0;
+$text-muted: #64748b;
+$bg-card: #ffffff;
+$radius: 12px;
+
+// ===== CONTAINER =====
+.container {
+  max-width: 1200px;
+}
+
+// ===== CARD =====
+.card {
+  border: 1px solid $border;
+  border-radius: $radius;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06) !important;
+  background: $bg-card;
+}
+
+.card-header {
+  background: #fff;
+  border-bottom: 1px solid $border;
+  padding: 18px 22px;
+
+  h4 {
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-size: 0.88rem;
+  }
+}
+
+.card-body {
+  padding: 0 !important;
+}
+
+// ===== TABLEAU =====
+.table-responsive {
+  overflow-x: auto;
+}
+
+.table {
+  margin-bottom: 0;
+  vertical-align: middle;
+
+  thead th {
+    background: #f8fafc;
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid $border;
+    padding: 14px 16px;
+    white-space: nowrap;
+  }
+
+  tbody {
+    td {
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: #1e293b;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    tr {
+      transition: background 0.15s;
+
+      &:hover {
+        background: #f8fafc;
+      }
+
+      &:last-child td {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+// ===== CONTENU TRONQUÉ =====
+.contenu-cell {
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: $text-muted;
+}
+
+// ===== BADGES STATUT - Harmonisés avec tes couleurs =====
+.badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  border: none;
+
+  &.bg-warning {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+  }
+
+  &.bg-success {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+  }
+
+  &.bg-danger {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+  }
+}
+
+// ===== SIGNATURE - DANS LE TABLEAU =====
+.signature-cell {
+  min-width: 150px;
+  text-align: center;
+  vertical-align: middle;
+
+  .img-signature-mini {
+    width: 110px;
+    height: auto;
+    max-height: 52px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid $border;
+    border-radius: 8px;
+    padding: 4px;
+    //transform: rotate(-2deg);
+    cursor: zoom-in;
+    transition: all 0.2s ease;
+
+    &:hover {
+      transform: rotate(0deg) scale(1.05);
+      border-color: $primary;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.15);
+    }
+  }
+
+  .signature-texte-mini {
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+    line-height: 1;
+    color: #0f172a;
+    transform: rotate(-2deg);
+    cursor: zoom-in;
+  }
+
+  .nom-signataire {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #334155 !important;
+    margin-top: 4px;
+  }
+
+  .date-signature {
+    font-size: 0.7rem;
+  }
+}
+
+// ===== BOUTONS ACTIONS =====
+.action-cell {
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  transition: all 0.15s;
+
+  &.btn-primary {
+    background: $primary;
+    color: #fff;
+    padding: 7px 10px;
+    font-size: 0.85rem;
+
+    &:hover {
+      background: darken($primary, 8%);
+      transform: translateY(-1px);
+    }
+  }
+
+  &.btn-success {
+    background: $success;
+    color: #fff;
+  }
+
+  &.btn-secondary {
+    background: #f1f5f9;
+    color: #334155;
+
+    &:hover {
+      background: $border;
+    }
+  }
+}
+
+// ===== MODAL CORRECTION + MODAL SIGNATURE - MÊME STYLE =====
+.modal-overlay,
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 16px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-card,
+.modal-signature {
+  background: $bg-card;
+  width: 100%;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.25s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-card {
+  max-width: 560px;
+  text-align: left;
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+  }
+
+  .text-danger {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    margin-bottom: 16px;
+    color: #991b1b !important;
+  }
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    border: 1px solid $border;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+    width: 100%;
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+      outline: none;
+    }
+  }
+
+  textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .d-flex {
+    margin-top: 16px;
+    justify-content: flex-end;
+  }
+
+  .btn {
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+// ===== MODAL SIGNATURE GRAND =====
+.modal-signature {
+  max-width: 480px;
+  text-align: center;
+
+  h6 {
+    font-weight: 700;
+    color: #0f172a;
+    padding-right: 32px;
+  }
+
+  .btn-close-custom {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: none;
+    background: #f1f5f9;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background: $border;
+    }
+  }
+
+  .img-signature-grand {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: $radius;
+    padding: 16px;
+    background: #fff;
+    transform: rotate(-2deg);
+    margin: 16px 0 8px;
+  }
+
+  .signature-texte-grand {
+    font-family: 'Great Vibes', cursive;
+    font-size: 56px;
+    color: #0f172a;
+    transform: rotate(-2deg);
+    margin: 16px 0;
+  }
+}
+
+// Message vide
+.text-muted.p-4 {
+  font-size: 0.95rem;
+}
+
+// ===== ANIMATIONS =====
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// ===== RESPONSIVE =====
+@media (max-width: 768px) {
+  .contenu-cell {
+    max-width: 180px;
+  }
+
+  .modal-card,
+  .modal-signature {
+    padding: 18px;
+  }
+
+  .table thead th,
+  .table tbody td {
+    padding: 10px 12px;
+  }
+
+  .signature-cell {
+    min-width: 120px;
+
+    .img-signature-mini {
+      width: 90px;
+    }
+  }
+}

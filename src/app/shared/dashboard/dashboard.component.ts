@@ -1,18 +1,16 @@
 import { Component } from '@angular/core';
-import { ListePersonneComponent } from '../../personne/liste-personne/liste-personne.component';
-import { ListeTacheComponent } from '../../taches/liste-tache/liste-tache.component';
 import { CommonModule } from '@angular/common';
 import { AppbarComponent } from '../appbar/appbar.component';
-import { DrawerComponent } from '../drawer/drawer.component';
+import { FooterComponent } from '../footer/footer.component';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
   imports: [
-    DrawerComponent,
+    RouterModule,
     AppbarComponent,
-    ListePersonneComponent, 
-    ListeTacheComponent, 
+    FooterComponent,
     CommonModule
   ],
   templateUrl: './dashboard.component.html',

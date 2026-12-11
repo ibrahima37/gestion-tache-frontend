@@ -1,0 +1,33 @@
+<!-- Mets ça dans ton header existant, à côté du nom de l'utilisateur -->
+<div class="notif-wrapper" (click)="toggleNotif($event)">
+  <i class="bi bi-bell"></i>
+  <span *ngIf="count > 0" class="badge-notif">{{ count }}</span>
+
+  <div *ngIf="showNotif" class="dropdown-notif" (click)="$event.stopPropagation()">
+    <div class="notif-header">
+      <strong>Notifications</strong>
+      <button type="button" class="btn-tout-lire" (click)="toutLire()">
+        Tout marquer lu
+      </button>
+    </div>
+
+    <div *ngIf="notifications.length === 0" class="notif-vide">
+      Aucune notification
+    </div>
+
+    <div *ngFor="let n of notifications"
+         class="notif-item"
+         [class.non-lue]="!n.lue"
+         (click)="ouvrirNotif(n)">
+      <div class="notif-titre">
+        <strong>{{ n.titre }}</strong>
+        <span *ngIf="!n.lue" class="dot"></span>
+      </div>
+      <p>{{ n.message }}</p>
+      <small>{{ formatDate(n.dateCreation) }}</small>
+    </div>
+  </div>
+</div>
+
+<!-- Pour fermer quand on clique ailleurs -->
+<div *ngIf="showNotif" class="overlay" (click)="fermerNotif()"></div>

@@ -8,9 +8,12 @@ export interface PersonneDto{
     motDePasse: string;
     telephone?: string;
     adresse?: string;
-    dateInscription: Date;
+    dateCreation: Date;
+    dateModification?: string;
     statut: boolean;
     profils: ProfilDto[];
+    creePar?: string;
+    modifierPar?: string;
 }
 
 export interface CreerPersonneDto {
@@ -51,6 +54,6 @@ export interface ReinitialisationMotDePasseDto {
 
     email: string;
 
-    profilList: ProfilDto[];
+    profils: ProfilDto[];
 
  }

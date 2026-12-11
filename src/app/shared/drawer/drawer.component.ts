@@ -17,7 +17,8 @@ export class DrawerComponent {
     categories: false,
     taches: false,
     personnes: false,
-    profiles: false
+    profiles: false,
+    rapports: false
   };
 
   constructor(private router: Router) {} 

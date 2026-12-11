@@ -1,0 +1,434 @@
+:host {
+  display: block;
+  padding: 24px 16px 48px;
+  background: #f6f7f9;
+  min-height: calc(100vh - 70px);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.auth-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: auto;
+  display: block;
+  padding: 0;
+  background: transparent;
+}
+
+.auth-card {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #e8eaed;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  text-align: left;
+
+  &.list-card {
+    max-width: 1200px;
+  }
+}
+
+.avatar {
+  display: none; // On cache l'avatar sombre, il ne va pas avec le thème clair
+}
+
+.title {
+  color: #111827;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subtitle {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+// Header de la carte : comme .card-header de liste-rapport
+.auth-card {
+  padding: 22px 24px 0;
+
+  .header-actions {
+    margin: 0 0 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eef0f2;
+  }
+}
+
+.btn-gradient {
+  border: none;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  background: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+
+  &:hover { background: #1d4ed8; }
+}
+
+.empty {
+  padding: 40px 0;
+  text-align: center;
+  color: #6b7280;
+
+  i { font-size: 40px; color: #9ca3af; }
+  p { color: #111827; font-weight: 600; margin: 10px 0 4px; }
+  span { font-size: 13px; }
+}
+
+// ✅ TABLEAU : exactement comme liste-rapport
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 0 0 16px 16px;
+  background: #fff;
+  border: none;
+  margin: 0 -24px;
+  padding: 0 24px 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+
+  th {
+    background: #f9fafb;
+    color: #374151;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+
+  // ✅ Un seul bloc td, plus de doublon
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: top;
+    color: #1f2937;
+  }
+
+  // Colonne signature dans le tableau
+.signature-cell {
+  min-width: 140px;
+  text-align: center;
+  vertical-align: middle;
+
+  .img-signature-mini {
+    width: 110px;
+    height: auto;
+    max-height: 55px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 4px;
+    transform: rotate(-2deg);
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: rotate(0deg) scale(1.05);
+      border-color: #4f46e5;
+    }
+  }
+
+  .signature-texte-mini {
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+    line-height: 1;
+    color: #1e293b;
+    transform: rotate(-2deg);
+    cursor: zoom-in;
+  }
+
+  .nom-signataire {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #334155 !important;
+    margin-top: 4px;
+  }
+
+  .date-signature {
+    font-size: 0.7rem;
+  }
+}
+
+// Contenu tronqué pour ne pas casser le tableau
+.contenu-cell {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+  tbody tr {
+    cursor: pointer;
+    transition: background 0.15s;
+
+    &:hover { background: #fbfcfd; }
+    &:last-child td { border-bottom: none; }
+  }
+
+  // Modal
+  .modal-backdrop-custom {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+    padding: 16px;
+  }
+
+  .modal-signature {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+
+    .btn-close-custom {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      border: none;
+      background: #f1f5f9;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 700;
+
+      &:hover {
+        background: #e2e8f0;
+      }
+    }
+
+    .img-signature-grand {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      background: #fff;
+      transform: rotate(-2deg);
+      margin: 16px 0 8px;
+    }
+
+    .signature-texte-grand {
+      font-family: 'Great Vibes', cursive;
+      font-size: 56px;
+      color: #1e293b;
+      transform: rotate(-2deg);
+      margin: 16px 0;
+    }
+  }
+}
+
+.nom-content {
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+// ✅ DESCRIPTION : retour à la ligne propre, comme .contenu-cell mais en multi-lignes
+.description-content {
+  color: #4b5563;
+  font-size: 13.5px;
+  line-height: 1.6;
+  max-width: 320px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+// ✅ DROITS : badges clairs comme dans liste-rapport
+.droits-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.droit-badge {
+  background: #eef2ff;
+  color: #4338ca;
+  border: 1px solid #e0e7ff;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.no-droit {
+  color: #9ca3af;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.actions-content {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+
+  button {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    color: #fff;
+    transition: opacity 0.15s;
+
+    &:hover { opacity: 0.85; }
+  }
+
+  .btn-assign { background: #2563eb; }
+  .btn-delete { background: #dc2626; }
+}
+
+// ✅ MODALES : claires aussi, plus de fond noir
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.45);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border: 1px solid #e8eaed;
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  animation: pop 0.2s ease;
+
+  h3 { color: #111827; margin: 12px 0 8px; font-size: 19px; }
+  p { color: #6b7280; font-size: 14px; line-height: 1.5; margin: 0 0 20px; }
+  b { color: #111827; }
+}
+
+.modal-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #991b1b;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+
+  &.assign {
+    color: #1e40af;
+    background: #dbeafe;
+    border-color: #bfdbfe;
+  }
+}
+
+.select-modal {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  margin-bottom: 20px;
+  background: #fff;
+  color: #111827;
+
+  &:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+
+  button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+}
+
+.btn-cancel {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #e5e7eb !important;
+}
+
+.btn-confirm-delete {
+  background: #dc2626;
+  color: #fff;
+
+  &:hover { background: #b91c1c; }
+}
+
+.btn-confirm-assign {
+  background: #2563eb;
+  color: #fff;
+
+  &:hover { background: #1d4ed8; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+@keyframes pop {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .auth-card { padding: 18px 16px 0; }
+  .table-wrap { margin: 0 -16px; padding: 0 16px 8px; }
+}

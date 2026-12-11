@@ -6,6 +6,7 @@ import { ListeProfileComponent } from './liste-profile/liste-profile.component';
 const routes: Routes = [
   { path: 'creer', component: CreerProfileComponent },
   { path: 'liste', component: ListeProfileComponent },
+  { path: 'modifier/:id', component: CreerProfileComponent}
 ];
 
 @NgModule({

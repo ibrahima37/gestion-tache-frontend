@@ -1,1 +1,62 @@
-<p>creer-profile works!</p>
+<div class="creer-container">
+  <div class="creer-card">
+    <div class="header">
+      <h2><i class="bi bi-person-badge"></i> {{ isEditMode ? 'Modifier le Profil' : 'Créer un Profil' }}</h2>
+      <a routerLink="/dashboard" class="btn-retour">
+        <i class="bi bi-arrow-left"></i> Retour
+      </a>
+    </div>
+
+    <div *ngIf="successMessage" class="alert success">
+      <i class="bi bi-check-circle"></i> {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="alert error">
+      <i class="bi bi-exclamation-triangle"></i> {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label for="nomProfil">Nom du profil *</label>
+        <input
+          id="nomProfil"
+          type="text"
+          formControlName="nomProfil"
+          placeholder="Ex : ADMIN, SURVEILLANT, CORRECTEUR..."
+          [class.invalid]="nomProfil?.invalid && nomProfil?.touched"
+        />
+        <small class="error-text" *ngIf="nomProfil?.invalid && nomProfil?.touched">
+          <span *ngIf="nomProfil?.errors?.['required']">Le nom est obligatoire.</span>
+          <span *ngIf="nomProfil?.errors?.['minlength']">Minimum 2 caractères.</span>
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="4"
+          placeholder="Ex : Peut gérer les utilisateurs et les affectations..."
+          [class.invalid]="description?.invalid && description?.touched"
+        ></textarea>
+        <small class="error-text" *ngIf="description?.invalid && description?.touched">
+          <span *ngIf="description?.errors?.['required']">La description est obligatoire.</span>
+          <span *ngIf="description?.errors?.['minlength']">Minimum 5 caractères.</span>
+        </small>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" routerLink="/profils">Annuler</button>
+        <button type="submit" class="btn-submit" [disabled]="isLoading">
+          <span *ngIf="!isLoading">
+            <i class="bi bi-plus-circle"></i> {{ isEditMode ? 'Enregistrer les modifications' : 'Créer le profil' }}
+          </span>
+          <span *ngIf="isLoading">Création en cours...</span>
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

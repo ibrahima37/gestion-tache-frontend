@@ -1,0 +1,13 @@
+<div class="signature-box">
+  <canvas #canvas></canvas>
+  <div class="actions">
+    <button type="button" (click)="effacer()">Effacer</button>
+    <small>Signez ici avec la souris ou le doigt</small>
+  </div>
+</div>
+
+<!-- ✅ Pour voir tout de suite si ça dessine -->
+<div *ngIf="preview" class="preview-box">
+  <small>Aperçu de ta signature :</small>
+  <img [src]="preview">
+</div>

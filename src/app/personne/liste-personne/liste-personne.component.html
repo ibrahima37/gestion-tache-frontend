@@ -1,56 +1,79 @@
-<div class="personne-container">
-  <table class="personne-table">
-    <thead>
-      <tr>
-        <th>Prénoms</th>
-        <th>Nom</th>
-        <th>Email</th>
-        <th>Téléphone</th>
-        <th>Adresse</th>
-        <th>Date inscription</th>
-        <th>Statut</th>
-        <th>Profils</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let personne of personnes"
-          (click)="selectedPersonne(personne.id)"
-          [class.selected]="personne.id === selectedPersonneId"
-          class="personne-row">
+<div class="auth-page">
+  <div class="auth-card list-card">
+    <div class="avatar">
+      <i class="bi bi-people"></i>
+    </div>
 
-        <td>{{ personne.prenoms }}</td>
-        <td>{{ personne.nom }}</td>
-        <td [title]="personne.email">{{ personne.email }}</td>
-        <td>{{ personne.telephone || '-' }}</td>
-        <td [title]="personne.adresse">{{ personne.adresse || '-' }}</td>
-        <td>{{ personne.dateInscription | date:'dd/MM/yyyy' }}</td>
-        <td>
-          <span class="badge" [class.actif]="personne.statut" [class.inactif]="!personne.statut">
-            {{ personne.statut ? 'Actif' : 'Inactif' }}
-          </span>
-        </td>
-        <td>
-          <span *ngFor="let profil of personne.profils; let last = last">
-            {{ profil.nom }}{{ !last ? ', ' : '' }}
-          </span>
-          <span *ngIf="!personne.profils?.length">-</span>
-        </td>
-        <td>
-          <div class="actions-content" (click)="$event.stopPropagation()">
-            <button class="btn-view" (click)="selectedPersonne(personne.id)" title="Voir">
-              <i class="bi bi-eye"></i>
-            </button>
-            <button class="btn-delete" (click)="demanderSuppression(personne)" title="Supprimer">
-              <i class="bi bi-trash"></i>
-            </button>
-          </div>
-        </td>
-      </tr>
+    <h2 class="title"><i class="bi bi-person-lines-fill"></i> Liste des Personnes</h2>
+    <p class="subtitle">Gérez les personnes et leurs profils attribués</p>
 
-      <tr *ngIf="personnes.length === 0">
-        <td colspan="9" class="empty">Aucune personne trouvée</td>
-      </tr>
-    </tbody>
-  </table>
+    <div *ngIf="successMessage" class="alert success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
+
+    <!-- TON TABLEAU, INCHANGÉ, JUSTE DEDANS -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Prénoms</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Adresse</th>
+            <th>Date inscription</th>
+            <th>Statut</th>
+            <th>Profils</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let personne of personnes"
+              (click)="selectedPersonne(personne.id)"
+              [class.selected]="personne.id === selectedPersonneId"
+              class="personne-row">
+
+            <td>{{ personne.prenoms }}</td>
+            <td>{{ personne.nom }}</td>
+            <td [title]="personne.email">{{ personne.email }}</td>
+            <td>{{ personne.telephone || '-' }}</td>
+            <td [title]="personne.adresse">{{ personne.adresse || '-' }}</td>
+            <td>{{ personne.dateCreation| date:'dd/MM/yyyy' }}</td>
+            <td>
+              <span class="badge" [class.actif]="personne.statut" [class.inactif]="!personne.statut">
+                {{ personne.statut ? 'Actif' : 'Inactif' }}
+              </span>
+            </td>
+            <td class="profils-cell">
+              <span *ngFor="let profil of personne.profils">
+                {{ profil.nomProfil }}
+              </span>
+              <span *ngIf="!personne.profils?.length">-</span>
+            </td>
+            <td>
+              <div class="actions-content" (click)="$event.stopPropagation()">
+                <button class="btn-view" (click)="selectedPersonne(personne.id)" title="Voir">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <button 
+                  [class.btn-desactiver]="personne.statut"
+                  [class.btn-activer]="!personne.statut"
+                  (click)="modifierStatut(personne)" 
+                  [title]="personne.statut ? 'Rendre inactive' : 'Réactiver'">
+                  <i [class]="personne.statut ? 'bi bi-person-dash' : 'bi bi-person-check'"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="personnes.length === 0">
+            <td colspan="9" class="empty">
+              <i class="bi bi-inbox"></i>
+              <p>Aucune personne trouvée</p>
+              <span>Créez votre première personne</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>

@@ -5,29 +5,42 @@ import { LoginComponent } from './personne/login/login.component';
 import { ForgotPasswordComponent } from './personne/forgot-password/forgot-password.component';
 import { StatistiqueComponent } from './shared/statistique/statistique.component';
 import { SettingPageComponent } from './shared/setting-page/setting-page.component';
+import { HomePageComponent } from './shared/home-page/home-page.component';
+import { ResetPasswordComponent } from './personne/reset-password/reset-password.component';
+import { CreerRapportComponent } from './rapports/creer-rapport/creer-rapport.component';
+import { ListeRapportComponent } from './rapports/liste-rapport/liste-rapport.component';
+import { MesRapportsComponent } from './rapports/mes-rapports/mes-rapports.component';
 
 export const routes: Routes = [
 
     { path: 'login', component: LoginComponent },
     { path: 'register', component: RegistereComponent },
+    { path: 'forgot-password', component: ForgotPasswordComponent, data: { animation: 'forgot' }},
+    { path: 'reset-password', component: ResetPasswordComponent }, 
     { path: '', redirectTo: '/login', pathMatch: 'full' },
 
-    { path: 'dashboard', component: DashboardComponent},
-    { path: 'statistiques', component: StatistiqueComponent},
-    { path: 'settings', component: SettingPageComponent},
-    //{ path: 'register', component: RegistereComponent, data: { animation: 'register' } },
-    //{ path: 'login', component: LoginComponent, data: { animation: 'login' }},
-    { path: 'forgot-password', component: ForgotPasswordComponent, data: { animation: 'forgot' }},
+    {
+    path: '',
+    component: DashboardComponent,
+    children: [
+      { path: 'dashboard', component: HomePageComponent },
+      { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
+      { path: 'statistiques', component: StatistiqueComponent },
+      { path: 'settings', component: SettingPageComponent },
 
-    { path: 'personnes', loadChildren: () => import('./personne/personne-module').then(m => m.PersonneModule)},
+      { path: 'personnes', loadChildren: () => import('./personne/personne-module').then(m => m.PersonneModule) },
+      { path: 'categories', loadChildren: () => import('./categories/categories-module').then(m => m.CategoriesModule) },
+      { path: 'taches', loadChildren: () => import('./taches/taches-module').then(m => m.TachesModule) },
+      { path: 'profile', loadChildren: () => import('./profiles/profile-module').then(m => m.profileModule) },
 
-    // Lazy loading du module Categories
-    { path: 'categories', loadChildren: () => import('./categories/categories-module').then(m => m.CategoriesModule) },
+      { path: 'taches/:tacheId/rapport', component: CreerRapportComponent},
+      { path: 'rapports/creer', component: CreerRapportComponent},
 
-  // Lazy loading du module taches
-    { path: 'taches', loadChildren: () => import('./taches/taches-module').then(m => m.TachesModule) },
+      { path: 'rapports/liste', component: ListeRapportComponent},
+      { path: 'rapports/admin', component: ListeRapportComponent},
+      { path: 'rappots/mes-rapports', component: MesRapportsComponent}
+    ]
+  },
 
-  // Lazy loading du module profile
-    { path: 'profile', loadChildren: () => import('./profiles/profile-module').then( m => m.profileModule)},
-
+  { path: '**', redirectTo: '/login' }
 ];

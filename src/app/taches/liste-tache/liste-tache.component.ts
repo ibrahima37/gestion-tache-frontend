@@ -1,18 +1,19 @@
-import { Component, Input, OnInit, Output, EventEmitter, SimpleChanges } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, SimpleChanges, PLATFORM_ID, Inject } from '@angular/core';
 import { TacheDto } from '../../core/dtos/tache.dto';
 import { TacheService } from '../../services/tache.service';
 import { Statut } from '../../core/enums/statut.enum';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { PersonneDto } from '../../core/dtos/personne.dto';
 import { TypeTache } from '../../core/enums/type-tache.enum';
 import { Priorite } from '../../core/enums/priorite.enum';
 import { PersonneService } from '../../services/personne.service';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-liste-tache',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './liste-tache.component.html',
   styleUrls: ['./liste-tache.component.scss']
 })
@@ -25,8 +26,9 @@ export class ListeTacheComponent implements OnInit{
   
   @Output() tacheSelected = new EventEmitter<string>();
 
-  tache: TacheDto[] = [];
+  taches: TacheDto[] = [];
   personne: PersonneDto[] = [];
+  isLoading = false;
 
   statutSelectionne: Statut | null = null;
   statut = Statut;
@@ -46,12 +48,19 @@ export class ListeTacheComponent implements OnInit{
   filtrePriorite: string = '';
   recherche: string = '';
 
+  pageActuelle = 1;
+  parPage = 5;
+
+  private isBrowser: boolean;
+
   constructor(
+    @Inject(PLATFORM_ID) platformId: Object,
     private tacheService: TacheService,
     private personneService: PersonneService
-  ){}
+  ){ this.isBrowser = isPlatformBrowser(platformId);}
 
   ngOnInit(): void {
+    if (!this.isBrowser) return;
     this.listerTaches();
     this.chargerUtilisateurs();
   }
@@ -78,7 +87,7 @@ export class ListeTacheComponent implements OnInit{
 
     this.tacheService.supprimerTache(idASupprimer).subscribe({
       next: () => {
-        this.tache = this.tache.filter(t => t.id !== this.tacheASupprimer!.id);
+        this.taches = this.taches.filter(t => t.id !== this.tacheASupprimer!.id);
         this.annulerSuppression();
       },
       error: (err) => console.error('Erreur suppression', err)
@@ -95,27 +104,24 @@ export class ListeTacheComponent implements OnInit{
   listerTaches(): void{
     this.tacheService.listerTaches().subscribe({
       next: (data) => {
-        this.tache = data;
+        this.taches = data;
+        this.isLoading = false;
       },
-      error: (err) => console.error('Erreur lors de la recuperation des taches', err)
-    });
-  }
-
-  listerTacheParPersonne(): void {
-    if (!this.personneId) return;
-    this.tacheService.listerTachesParPersonne(this.personneId).subscribe({
-      next: (data) => this.tache = data,
-      error: (err) => console.error('Erreur récupération des tâches', err)
+      error: (err) => {
+        this.isLoading = false
+        console.error('Erreur lors de la recuperation des taches', err)
+      }
     });
   }
 
   compter(statut: Statut): number{
-    return this.tache.filter(t => t.statut === statut).length;
+    return this.taches.filter(t => t.statut === statut).length;
   }
 
   choisirStatut(statut: Statut) {
     this.statutSelectionne = this.statutSelectionne === statut ? null : statut;
     this.filtreStatut = this.statutSelectionne ?? '';
+    this.pageActuelle = 1;
   }
 
   resetFiltres() {
@@ -125,10 +131,11 @@ export class ListeTacheComponent implements OnInit{
     this.filtrePriorite = '';
     this.recherche = '';
     this.statutSelectionne = null;
+    this.pageActuelle = 1;
   }
 
   get tachesFiltrees(): TacheDto[] {
-    return this.tache.filter(t => {
+    return this.taches.filter(t => {
       // 1. Carte statut cliquée
       if (this.statutSelectionne && t.statut !== this.statutSelectionne) return false;
       // 2. Filtre utilisateur
@@ -145,6 +152,24 @@ export class ListeTacheComponent implements OnInit{
     });
   }
 
+  get totalPages(): number {
+    return Math.ceil(this.tachesFiltrees.length / this.parPage);
+  }
+
+  get tachesPaginees(): TacheDto[] {
+    const debut = (this.pageActuelle - 1) * this.parPage;
+    return this.tachesFiltrees.slice(debut, debut + this.parPage);
+  }
+
+  get pages(): number[] {
+    return Array.from({ length: this.totalPages }, (_, i) => i + 1);
+  }
+
+  changerPage(page: number) {
+    if (page < 1 || page > this.totalPages) return;
+    this.pageActuelle = page;
+  }
+
   // Pour afficher le nom de l'utilisateur dans le tableau
   getNomUtilisateur(t: TacheDto): string {
     if (!t.assignedId) return '-';
@@ -154,7 +179,7 @@ export class ListeTacheComponent implements OnInit{
 
   ouvrirModalAttribution(tache: TacheDto) {
     this.tacheAAttribuer = tache;
-    this.personneSelectionnee = tache.assignedId ?? ''; // pré-remplit si déjà attribuée
+    this.personneSelectionnee = tache.assignedId ?? ''; 
   }
 
   fermerModalAttribution() {
@@ -172,9 +197,9 @@ export class ListeTacheComponent implements OnInit{
     this.tacheService.attribuerTache(tacheId, this.personneSelectionnee)
       .subscribe({
         next: (tacheMiseAJour) => {
-          const index = this.tache.findIndex(t => t.id === tacheMiseAJour.id);
+          const index = this.taches.findIndex(t => t.id === tacheMiseAJour.id);
           if (index !== -1) {
-            this.tache[index] = tacheMiseAJour;
+            this.taches[index] = tacheMiseAJour;
           }
           this.fermerModalAttribution();
           alert('Tâche attribuée avec succès ✅');
