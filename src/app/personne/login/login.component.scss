@@ -22,3 +22,13 @@
     &:hover { text-decoration: underline; }
   }
 }
+
+.field {
+  position: relative;
+}
+
+.field .eye {
+  position: absolute;
+  right: 12px;
+  cursor: pointer;
+}

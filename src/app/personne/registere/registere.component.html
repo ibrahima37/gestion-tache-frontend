@@ -46,7 +46,12 @@
 
       <div class="field">
         <span class="icon"><i class="bi bi-lock"></i></span>
-        <input type="password" formControlName="motDePasse" placeholder="Mot de passe" />
+        <input [type]="showPassword ? 'text' : 'password'" 
+          formControlName="motDePasse" 
+          placeholder="Mot de passe" />
+        <span class="icon eye" (click)="togglePassword()">
+          <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+        </span>
       </div>
       <small class="error-text" *ngIf="registerForm.get('motDePasse')?.invalid && registerForm.get('motDePasse')?.touched">
         <span *ngIf="registerForm.get('motDePasse')?.errors?.['required']">Le mot de passe est obligatoire</span>

@@ -17,6 +17,8 @@ export class RegistereComponent implements OnInit{
   registerForm!: FormGroup;
   error = '';
 
+  showPassword: boolean = false;
+
   constructor(private fb: FormBuilder, private authService: PersonneService, private router: Router) {}
 
   ngOnInit(): void{
@@ -31,6 +33,10 @@ export class RegistereComponent implements OnInit{
         Validators.pattern('^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$')
       ]]
     });
+  }
+
+  togglePassword() {
+    this.showPassword = !this.showPassword;
   }
 
   onSubmit() {
