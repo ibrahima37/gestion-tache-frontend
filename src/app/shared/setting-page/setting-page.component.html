@@ -35,12 +35,8 @@
 
       <div class="droits-group" *ngFor="let groupe of droitsGroupes">
         <h4><i class="bi" [ngClass]="groupe.icon"></i> {{ groupe.titre }}</h4>
-        <!-- PETITS CONTENEURS DE 5 DROITS -->
-      <div class="droits-chunks">
-        <div class="droit-chunk" *ngFor="let chunk of chunkDroits(groupe.droits, 5)">
-          <label class="droit-item" *ngFor="let d of chunk"
-                 [class.checked]="hasDroit(profile, d.code)"
-                 [class.nouveau]="d.isNouveau">
+        <div class="droits-list">
+          <label class="droit-item" *ngFor="let d of groupe.droits" [class.checked]="hasDroit(profile, d.code)" [class.nouveau]="d.isNouveau">
             <input type="checkbox"
                    [checked]="hasDroit(profile, d.code)"
                    (change)="toggleDroit(profile, d.code)">
@@ -50,7 +46,6 @@
             <span *ngIf="d.isNouveau" class="badge-nouveau">NOUVEAU</span>
           </label>
         </div>
-      </div>
       </div>
 
       <button class="btn-save" (click)="sauvegarder(profile)">
