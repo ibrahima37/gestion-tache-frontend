@@ -42,8 +42,11 @@ export class ListeRapportComponent implements OnInit{
     this.signatureSelectionnee = null;
   }
 
-  valider(rapport: RapportResponseDto) {
-    this.rapportService.modifierStatut(rapport.id, { statut: this.statutRapport.VALIDE }).subscribe({
+  valider(rapport: RapportResponseDto, retour: string = '') {
+    this.rapportService.modifierStatut(rapport.id, { 
+      statut: this.statutRapport.VALIDE,
+      retourAdmin: retour.trim() || rapport.retourAdmin || 'Rapport validé'
+     }).subscribe({
       next: (updated) => {
         rapport.statut = updated.statut;
         rapport.dateValidation = updated.dateValidation;
