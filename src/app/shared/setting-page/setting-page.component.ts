@@ -80,6 +80,15 @@ export class SettingPageComponent implements OnInit{
     this.chargerTout();
   }
 
+  // Découpe un tableau en petits paquets de 5
+  chunkDroits(droits: any[], taille: number = 5): any[][] {
+    const result: any[][] = [];
+    for (let i = 0; i < droits.length; i += taille) {
+      result.push(droits.slice(i, i + taille));
+    }
+    return result;
+  }
+
   // ✅ On charge droits + profils en même temps
   chargerTout() {
     this.isLoading = true;
