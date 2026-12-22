@@ -10,6 +10,7 @@ import { ResetPasswordComponent } from './personne/reset-password/reset-password
 import { CreerRapportComponent } from './rapports/creer-rapport/creer-rapport.component';
 import { ListeRapportComponent } from './rapports/liste-rapport/liste-rapport.component';
 import { MesRapportsComponent } from './rapports/mes-rapports/mes-rapports.component';
+import { AuditLogComponent } from './shared/audit-log/audit-log.component';
 
 export const routes: Routes = [
 
@@ -38,7 +39,9 @@ export const routes: Routes = [
 
       { path: 'rapports/liste', component: ListeRapportComponent},
       { path: 'rapports/admin', component: ListeRapportComponent},
-      { path: 'rappots/mes-rapports', component: MesRapportsComponent}
+      { path: 'rappots/mes-rapports', component: MesRapportsComponent},
+
+      { path: 'audit', component: AuditLogComponent}
     ]
   },
 

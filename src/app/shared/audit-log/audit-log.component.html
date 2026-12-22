@@ -1,0 +1,70 @@
+<div class="container-fluid mt-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3><i class="bi bi-clock-history"></i> Traçabilité - Journal d'activité</h3>
+    <span class="badge bg-success fs-6">{{ connectesEnCeMoment }} connecté(s) en ce moment</span>
+  </div>
+
+  <!-- FILTRES -->
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="row g-2">
+        <div class="col-md-4">
+          <input [(ngModel)]="filtreUtilisateur" (input)="filtrer()" class="form-control"
+                 placeholder="🔍 Rechercher par email ou nom...">
+        </div>
+        <div class="col-md-3">
+          <select [(ngModel)]="filtreAction" (change)="filtrer()" class="form-select">
+            <option value="">Toutes les actions</option>
+            <option *ngFor="let a of actionsDisponibles" [value]="a">{{ a }}</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <input [(ngModel)]="filtreDate" (change)="filtrer()" type="date" class="form-control">
+        </div>
+        <div class="col-md-2">
+          <button (click)="resetFiltres()" class="btn btn-outline-secondary w-100">Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border"></div><p>Chargement des logs...</p>
+  </div>
+
+  <div *ngIf="!loading && logsFiltres.length === 0" class="alert alert-info">
+    Aucun log trouvé.
+  </div>
+
+  <div *ngIf="!loading && logsFiltres.length > 0" class="table-responsive">
+    <table class="table table-hover table-striped align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Qui</th>
+          <th>Action</th>
+          <th>Détails</th>
+          <th>Date / Heure</th>
+          <th>Connexion</th>
+          <th>Déconnexion</th>
+          <th>Durée</th>
+          <th>IP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let log of logsFiltres">
+          <td>
+            <strong>{{ log.nomComplet }}</strong><br>
+            <small class="text-muted">{{ log.email }}</small>
+          </td>
+          <td><span class="badge" [ngClass]="getBadgeClass(log.action)">{{ log.action }}</span></td>
+          <td><small>{{ log.details || '-' }}</small></td>
+          <td><small>{{ log.dateAction | date:'dd/MM/yyyy HH:mm:ss' }}</small></td>
+          <td><small>{{ log.heureConnexion ? (log.heureConnexion | date:'HH:mm:ss') : '-' }}</small></td>
+          <td><small>{{ log.heureDeconnexion ? (log.heureDeconnexion | date:'HH:mm:ss') : '🟢 En ligne' }}</small></td>
+          <td><span class="badge bg-light text-dark">{{ formatDuree(log.dureeMinutes) }}</span></td>
+          <td><small>{{ log.ipAdresse || '-' }}</small></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
