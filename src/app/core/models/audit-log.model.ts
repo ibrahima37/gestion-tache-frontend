@@ -1,5 +1,5 @@
 export interface AuditLog {
-  id: number;
+  id: string;
   personneId: string;
   email: string;
   nomComplet: string;
