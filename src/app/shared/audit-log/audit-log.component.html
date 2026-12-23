@@ -1,7 +1,7 @@
 <div class="container-fluid mt-3">
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h3><i class="bi bi-clock-history"></i> Traçabilité - Journal d'activité</h3>
-    <span class="badge bg-success fs-6">{{ connectesEnCeMoment }} connecté(s) en ce moment</span>
+    <span class="badge bg-success fs-6"><i class="bi bi-people-fill"></i> {{ connectesEnCeMoment }} connecté(s) en ce moment</span>
   </div>
 
   <!-- FILTRES -->
@@ -9,8 +9,11 @@
     <div class="card-body">
       <div class="row g-2">
         <div class="col-md-4">
-          <input [(ngModel)]="filtreUtilisateur" (input)="filtrer()" class="form-control"
-                 placeholder="🔍 Rechercher par email ou nom...">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input [(ngModel)]="filtreUtilisateur" (input)="filtrer()" class="form-control"
+                  placeholder="Rechercher par email ou nom...">
+          </div>
         </div>
         <div class="col-md-3">
           <select [(ngModel)]="filtreAction" (change)="filtrer()" class="form-select">
@@ -56,13 +59,49 @@
             <strong>{{ log.nomComplet }}</strong><br>
             <small class="text-muted">{{ log.email }}</small>
           </td>
-          <td><span class="badge" [ngClass]="getBadgeClass(log.action)">{{ log.action }}</span></td>
-          <td><small>{{ log.details || '-' }}</small></td>
-          <td><small>{{ log.dateAction | date:'dd/MM/yyyy HH:mm:ss' }}</small></td>
-          <td><small>{{ log.heureConnexion ? (log.heureConnexion | date:'HH:mm:ss') : '-' }}</small></td>
-          <td><small>{{ log.heureDeconnexion ? (log.heureDeconnexion | date:'HH:mm:ss') : '🟢 En ligne' }}</small></td>
-          <td><span class="badge bg-light text-dark">{{ formatDuree(log.dureeMinutes) }}</span></td>
-          <td><small>{{ log.ipAdresse || '-' }}</small></td>
+          <td>
+            <span class="badge" [ngClass]="getBadgeClass(log.action)">{{ log.action }}</span>
+          </td>
+          <td>
+            <small>{{ log.details || '-' }}</small>
+          </td>
+          <td>
+            <small>{{ log.dateAction | date:'dd/MM/yyyy HH:mm:ss' }}</small>
+          </td>
+
+          <!-- Connexion : : seulement pour les sessions -->
+          <td>
+            <small *ngIf="log.action === 'CONNEXION'">{{ log.heureConnexion | date:'HH:mm:ss' }}</small>
+            <small *ngIf="log.action !== 'CONNEXION'">-</small>
+          </td>
+
+          <!-- Déconnexion : sur la MÊME ligne CONNEXION -->
+          <td>
+            <small *ngIf="log.action === 'CONNEXION' && estDeconnecte(log)">
+              {{ log.heureDeconnexion | date:'HH:mm:ss' }} <br>
+              <span class="badge bg-secondary">
+                <i class="bi bi-person-dash-fill"></i> Déconnecté
+              </span>
+            </small>
+            <small *ngIf="estEnLigne(log)" class="text-success fw-bold">
+              <i class="bi bi-circle-fill"></i> En ligne
+            </small>
+            <small *ngIf="log.action !== 'CONNEXION'">-</small>
+          </td>
+
+          <!-- Durée : sur la MÊME ligne CONNEXION -->
+          <td>
+            <span *ngIf="log.action === 'CONNEXION' && log.dureeMinutes != null" class="badge bg-light text-dark">
+              <i class="bi bi-clock-history"></i> {{ formatDuree(log.dureeMinutes) }}</span>
+            <span *ngIf="log.action === 'CONNEXION' && log.dureeMinutes == null" class="text-success">
+              <i class="bi bi-hourglass-split"></i> En cours...
+            </span>
+            <span *ngIf="log.action !== 'CONNEXION'">-</span>
+          </td>
+
+          <td>
+            <small>{{ log.ipAdresse || '-' }}</small>
+          </td>
         </tr>
       </tbody>
     </table>

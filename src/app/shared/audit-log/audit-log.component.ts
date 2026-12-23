@@ -60,8 +60,10 @@ export class AuditLogComponent implements OnInit{
   }
 
   getBadgeClass(action: string): string {
+    if (!action) return 'bg-secondary';
     if (action === 'CONNEXION') return 'bg-success';
     if (action === 'DECONNEXION') return 'bg-secondary';
+    if (action.includes('RAPPORT')) return 'bg-info text-dark';
     if (action.includes('SUPPRIMER')) return 'bg-danger';
     if (action.includes('CREER')) return 'bg-primary';
     if (action.includes('MODIFIER') || action.includes('VALIDER')) return 'bg-warning text-dark';
@@ -81,6 +83,15 @@ export class AuditLogComponent implements OnInit{
   get connectesEnCeMoment(): number {
     const ids = new Set(this.logs.filter(l => l.action === 'CONNEXION' && !l.heureDeconnexion).map(l => l.personneId));
     return ids.size;
+  }
+
+  estDeconnecte(log: AuditLog): boolean {
+    if (!log.heureDeconnexion) return false;
+    return new Date(log.heureDeconnexion).getTime() <= new Date().getTime();
+  }
+
+  estEnLigne(log: AuditLog): boolean {
+    return log.action === 'CONNEXION' && !this.estDeconnecte(log);
   }
 
 }
