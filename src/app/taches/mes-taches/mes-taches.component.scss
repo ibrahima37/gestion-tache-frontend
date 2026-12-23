@@ -593,3 +593,134 @@ $shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
     .search-pill input { width: 100%; }
   }
 }
+
+// Ajout
+// ===== CHARTS - APRÈS LE TABLEAU =====
+.charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+
+  .chart-card {
+    @include card;
+    padding: 20px;
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+
+      h4 {
+        margin: 0;
+        color: $text-dark;
+        font-weight: 700;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        i { color: $teal; }
+      }
+
+      .voir-tous { color: $teal; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 14px; }
+
+      .select-periode {
+        border: 1px solid $border;
+        border-radius: 10px;
+        padding: 7px 12px;
+        background: #fff;
+        color: $text-dark;
+        font-weight: 600;
+        cursor: pointer;
+        outline: none;
+      }
+    }
+
+    .chart-body {
+      display: flex;
+      gap: 20px;
+      align-items: flex-end;
+
+      .bars {
+        display: flex;
+        gap: 16px;
+        align-items: flex-end;
+        flex: 1;
+        height: 150px;
+        border-bottom: 1px solid #eef2f4;
+
+        .bar-item {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          height: 100%;
+          justify-content: flex-end;
+
+          .bar-value { font-size: 13px; font-weight: 700; color: $text-dark; }
+          .bar-track {
+            width: 100%;
+            height: 110px;
+            display: flex;
+            align-items: flex-end;
+            .bar-fill {
+              width: 100%;
+              min-height: 6px;
+              background: $teal;
+              border-radius: 6px 6px 0 0;
+            }
+          }
+          .bar-label { font-size: 12px; color: $text-muted; text-transform: capitalize; }
+        }
+      }
+
+      .donut-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+
+        .donut {
+          width: 120px; height: 120px;
+          border-radius: 50%;
+          background: conic-gradient($teal var(--p), #cde8e8 var(--p));
+          display: flex; align-items: center; justify-content: center;
+          .donut-center {
+            width: 88px; height: 88px;
+            background: #fff; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            strong { font-size: 22px; color: $text-dark; }
+          }
+        }
+        .donut-label { font-size: 13px; color: $text-dark; font-weight: 600; }
+      }
+    }
+
+    .empty-echeance { text-align: center; color: $text-muted; padding: 40px 0; font-size: 14px; }
+
+    .echeance-list {
+      display: flex; flex-direction: column; gap: 12px;
+      .echeance-item {
+        display: flex; gap: 12px; align-items: center;
+        background: $bg-soft; border-radius: 12px; padding: 10px;
+        .echeance-date {
+          background: #fff; border-radius: 10px; min-width: 48px;
+          padding: 6px 4px; text-align: center; display: flex; flex-direction: column;
+          strong { font-size: 16px; color: $text-dark; line-height: 1; }
+          span { font-size: 11px; color: $text-muted; text-transform: capitalize; }
+        }
+        .echeance-info {
+          flex: 1; display: flex; flex-direction: column;
+          strong { font-size: 13px; color: $text-dark; }
+          small { color: $text-muted; font-size: 12px; }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    .chart-body { flex-direction: column; align-items: stretch; }
+  }
+}

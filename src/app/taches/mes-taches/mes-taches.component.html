@@ -109,4 +109,70 @@
       <span class="info-page">Page {{ pageActuelle }} / {{ totalPages }} - {{ tachesFiltrees.length }} tâche(s)</span>
     </div>
   </div>
+
+  // Ajout
+  <!-- ===== ÉVOLUTION + ÉCHÉANCES - comme ta capture ===== -->
+  <div class="charts-grid">
+
+    <!-- GAUCHE : ÉVOLUTION -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h4><i class="bi bi-bar-chart-line"></i> Évolution des tâches</h4>
+        <select [(ngModel)]="periode" class="select-periode">
+          <option [ngValue]="2">2 derniers mois</option>
+          <option [ngValue]="6">6 derniers mois</option>
+          <option [ngValue]="12">12 derniers mois</option>
+        </select>
+      </div>
+
+      <div class="chart-body">
+        <!-- Barres -->
+        <div class="bars">
+          <div class="bar-item" *ngFor="let val of evolutionTaches; let i = index">
+            <span class="bar-value">{{ val }}</span>
+            <div class="bar-track">
+              <div class="bar-fill" [style.height.%]="(val / maxEvolution) * 100"></div>
+            </div>
+            <span class="bar-label">{{ moisLabels[i] }}</span>
+          </div>
+        </div>
+
+        <!-- Donut -->
+        <div class="donut-wrap">
+          <div class="donut" [style.--p]="tauxReussite + '%'">
+            <div class="donut-center">
+              <strong>{{ tauxReussite }}%</strong>
+            </div>
+          </div>
+          <span class="donut-label">Taux de réalisation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DROITE : PROCHAINES ÉCHÉANCES -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h4><i class="bi bi-calendar-event"></i> Prochaines échéances</h4>
+        <a class="voir-tous" (click)="resetFiltres()">Voir tous <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+      <div *ngIf="prochainesEcheances.length === 0" class="empty-echeance">
+        Aucune échéance à venir.
+      </div>
+
+      <div class="echeance-list">
+        <div class="echeance-item" *ngFor="let t of prochainesEcheances">
+          <div class="echeance-date">
+            <strong>{{ t.dateFin | date:'dd' }}</strong>
+            <span>{{ t.dateFin | date:'MMM' }}</span>
+          </div>
+          <div class="echeance-info">
+            <strong>{{ t.titre }}</strong>
+            <small>{{ getNomUtilisateur(t) }} - {{ t.priorite }}</small>
+          </div>
+          <span class="badge" [ngClass]="t.statut">{{ t.statut }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
