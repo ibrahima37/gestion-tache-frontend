@@ -1,21 +1,27 @@
 .notif-wrapper {
   position: relative;
+  width: 38px;
+  height: 38px;
+  background: #eef4f7;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  font-size: 22px;
-  margin-right: 16px;
-  color: #1e293b;
+  font-size: 18px;
+  color: #0f3555;
 
   .badge-notif {
     position: absolute;
-    top: -8px;
-    right: -10px;
+    top: -4px;
+    right: -4px;
     background: #dc2626;
     color: #fff;
     font-size: 11px;
     font-weight: 700;
-    min-width: 20px;
-    height: 20px;
-    border-radius: 999px;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -25,10 +31,10 @@
   .dropdown-notif {
     position: absolute;
     right: 0;
-    top: 38px;
+    top: 46px;
     width: 350px;
     background: #fff;
-    border-radius: 12px;
+    border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     z-index: 1000;
     max-height: 420px;

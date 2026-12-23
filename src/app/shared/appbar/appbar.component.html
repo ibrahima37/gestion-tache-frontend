@@ -7,6 +7,8 @@
   </div>
 
   <div class="right">
+    <app-header></app-header>
+    
     <span class="username">{{ prenomNom }}</span>
     <button (click)="logout()" class="logout-btn">
       <i class="bi bi-box-arrow-right"></i>
@@ -17,4 +19,3 @@
 <div class="overlay" *ngIf="isDrawerOpen" (click)="closeDrawer()"></div>
 <app-drawer *ngIf="isDrawerOpen" (close)="closeDrawer()"></app-drawer>
 
-<app-header></app-header>
