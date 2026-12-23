@@ -52,6 +52,7 @@ export class MesTachesComponent implements OnInit{
 
   today = new Date();
   nomUtilisateur = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')!).prenom : '';
+  periode: 2 | 6 | 12 = 6;
 
   constructor(
     @Inject(PLATFORM_ID) platformId: Object,
@@ -162,5 +163,55 @@ export class MesTachesComponent implements OnInit{
     if (!t.assignedId) return '-';
     const p = this.personne.find(x => x.id === t.assignedId);
     return p ? `${p.prenoms} ${p.nom}` : t.assignedId;
+  }
+
+  // Tableau statistique
+  changerPeriode(p: number) {
+    this.periode = p as 2 | 6 | 12;
+  }
+
+  // Labels : ex: Juil. Août Sept. Oct. Nov. Déc.
+  get moisLabels(): string[] {
+    const labels: string[] = [];
+    const now = new Date();
+    for (let i = this.periode - 1; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      labels.push(d.toLocaleString('fr-FR', { month: 'short' }));
+    }
+    return labels;
+  }
+
+  // Nombre de tâches par mois (par dateDebut)
+  get evolutionTaches(): number[] {
+    const now = new Date();
+    return this.moisLabels.map((_, idx) => {
+      const moisCible = new Date(now.getFullYear(), now.getMonth() - (this.periode - 1 - idx), 1);
+      return this.taches.filter(t => {
+        if (!t.dateDebut) return false;
+        const d = new Date(t.dateDebut);
+        return d.getFullYear() === moisCible.getFullYear() && d.getMonth() === moisCible.getMonth();
+      }).length;
+    });
+  }
+
+  get maxEvolution(): number {
+    return Math.max(...this.evolutionTaches, 1);
+  }
+
+  // Taux = TERMINEE / Total sur la période
+  get tauxReussite(): number {
+    if (this.taches.length === 0) return 0;
+    const terminees = this.taches.filter(t => t.statut?.includes('TERMIN')).length;
+    return Math.round((terminees / this.taches.length) * 100);
+  }
+
+  // ===== PROCHAINES ÉCHÉANCES =====
+  get prochainesEcheances() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return this.taches
+      .filter(t => t.dateFin && new Date(t.dateFin) >= today && !t.statut?.includes('TERMINE'))
+      .sort((a, b) => new Date(a.dateFin!).getTime() - new Date(b.dateFin!).getTime())
+      .slice(0, 5);
   }
 }
