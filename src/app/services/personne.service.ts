@@ -4,6 +4,8 @@ import { AuthResponse, ChangerMotDePasseDto, CreerPersonneDto, LoginRequest, Per
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Droit } from '../core/enums/droit.enum';
+import { TokenServiceService } from './token-service.service';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
@@ -12,7 +14,10 @@ export class PersonneService {
   
   private baseUrl = `${environment.apiUrl}/auth`;
 
-  constructor(private http: HttpClient){} 
+  constructor(
+    private http: HttpClient, 
+    private tokenService: TokenServiceService, 
+    private router: Router){} 
 
   inscription(dto: CreerPersonneDto): Observable<AuthResponse>{
     return this.http.post<AuthResponse>(`${this.baseUrl}/register`, dto);
@@ -46,6 +51,19 @@ export class PersonneService {
      return this.http.post(`${this.baseUrl}/reset-password`, dto, {
       responseType: 'text' 
     });
+  }
+
+  logout(): void {
+    // 1. On prévient D'ABORD le backend, tant qu'on a encore le token
+    this.deconnexion().subscribe({
+      next: () => this.clearAndRedirect(),
+      error: () => this.clearAndRedirect() // même si le backend fail, on déconnecte quand même
+    });
+  }
+
+  private clearAndRedirect(): void {
+    this.tokenService.clear();
+    this.router.navigate(['/login']);
   }
 
   deconnexion(): Observable<string> {

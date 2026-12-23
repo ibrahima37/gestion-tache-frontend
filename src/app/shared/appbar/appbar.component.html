@@ -9,10 +9,12 @@
   <div class="right">
     <span class="username">{{ prenomNom }}</span>
     <button (click)="logout()" class="logout-btn">
-      <i class="bi bi-box-arrow-right"></i>
+      <i class="bi bi-box-arrow-right"></i> Déconnexion
     </button>
   </div>
 </div>
 
 <div class="overlay" *ngIf="isDrawerOpen" (click)="closeDrawer()"></div>
 <app-drawer *ngIf="isDrawerOpen" (close)="closeDrawer()"></app-drawer>
+
+<app-header></app-header>

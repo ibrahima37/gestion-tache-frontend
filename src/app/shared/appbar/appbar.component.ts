@@ -19,7 +19,10 @@ export class AppbarComponent implements OnInit{
   prenomNom: string = '';
   username: string = '';
 
-  constructor(private tokenService: TokenServiceService, private router: Router){}
+  constructor(
+    private autheService: PersonneService,
+    private tokenService: TokenServiceService, 
+    private router: Router){}
 
   ngOnInit(): void {
     const user = this.tokenService.getUser();
@@ -47,7 +50,6 @@ export class AppbarComponent implements OnInit{
   }
 
   logout() {
-    this.tokenService.clear();
-    this.router.navigate(['/login']);
+    this.autheService.logout();
   }
 }
