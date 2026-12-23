@@ -88,10 +88,14 @@ export class MesTachesComponent implements OnInit{
   }
 
   getIconStatut(statut: string): string {
-    if (statut.includes('COURS')) return 'bi-hourglass-split';
-    if (statut.includes('TERMIN')) return 'bi-check-circle-fill';
-    if (statut.includes('RETARD')) return 'bi-exclamation-triangle-fill';
-    return 'bi-list-task';
+    switch (statut) {
+      case Statut.EN_ATTENTE: return 'bi-hourglass-split';
+      case Statut.EN_COURS: return 'bi-arrow-repeat';
+      case Statut.EN_REVISION: return 'bi-eye-fill';
+      case Statut.TERMINEE: return 'bi-check-circle-fill';
+      case Statut.REJETEE: return 'bi-x-circle-fill';
+      default: return 'bi-list-task';
+    }
   }
 
   listerMesTaches(): void {
@@ -225,5 +229,65 @@ export class MesTachesComponent implements OnInit{
       .filter(t => t.dateFin && new Date(t.dateFin) >= today && !t.statut?.includes('TERMINE'))
       .sort((a, b) => new Date(a.dateFin!).getTime() - new Date(b.dateFin!).getTime())
       .slice(0, 5);
+  }
+
+  // ===== HISTOGRAMME - Durée des tâches par type =====
+
+  // Durée en jours d'une tâche
+  dureeJours(t: any): number {
+    if (!t.dateDebut || !t.dateFin) return 0;
+    const diff = new Date(t.dateFin).getTime() - new Date(t.dateDebut).getTime();
+    return Math.max(0, Math.round(diff / (1000 * 60 * 60 * 24)));
+  }
+
+  // On crée 8 intervalles (bins) : 0-2j, 2-4j, etc.
+  get histogramBins() {
+    const durees = this.taches.map(t => this.dureeJours(t));
+    const max = Math.max(...durees, 1);
+    const nbBins = 8;
+    const largeur = Math.ceil(max / nbBins) || 1;
+
+    return Array.from({ length: nbBins }, (_, i) => {
+      const min = i * largeur;
+      const maxBin = min + largeur;
+      // Compte par statut dans ce bin
+      const parStatut: Record<string, number> = {};
+      this.statuts.forEach(s => {
+        parStatut[s] = this.taches.filter(t =>
+          t.statut === s && this.dureeJours(t) >= min && this.dureeJours(t) < maxBin
+        ).length;
+      });
+      return { label: `${min}-${maxBin}j`, min, max: maxBin, parStatut };
+    });
+  }
+
+  get maxHistogram(): number {
+    return Math.max(...this.histogramBins.flatMap(b => Object.values(b.parStatut)), 1);
+  }
+
+  // Couleur par type - comme ton image A = bleu, B = rouge
+  couleurStatut(statut: Statut): string {
+    const couleurs: Record<Statut, string> = {
+      [Statut.EN_ATTENTE]: '#f2a007',   // orange
+      [Statut.EN_COURS]: '#2e86de',     // bleu
+      [Statut.EN_REVISION]: '#8e44ad',  // violet
+      [Statut.TERMINEE]: '#0e7c7b',     // teal / vert
+      [Statut.REJETEE]: '#e74c3c',      // rouge
+    };
+    return couleurs[statut] || '#6b7a8a';
+  }
+
+  couleurType(type: TypeTache): string {
+    // Pour tes 2 vrais types, au cas où tu t'en sers ailleurs
+    return type === TypeTache.ATTRIBUEE ? '#2e86de' : '#0e7c7b';
+  }
+
+  // Moyenne + Ecart-type pour la courbe normale (comme ton image)
+  get statsHistogram() {
+    const durees = this.taches.map(t => this.dureeJours(t));
+    if (durees.length === 0) return { moyenne: 0, ecart: 0 };
+    const moyenne = durees.reduce((a, b) => a + b, 0) / durees.length;
+    const variance = durees.reduce((a, b) => a + Math.pow(b - moyenne, 2), 0) / durees.length;
+    return { moyenne: Math.round(moyenne * 10) / 10, ecart: Math.round(Math.sqrt(variance) * 10) / 10 };
   }
 }
