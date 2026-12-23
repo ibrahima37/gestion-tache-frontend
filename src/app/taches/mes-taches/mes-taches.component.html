@@ -3,7 +3,7 @@
   <!-- HEADER comme ta capture -->
   <div class="topbar">
     <div>
-      <h2>Bonjour, {{ nomUtilisateur }} <i class="bi bi-hand-thumbs-up"></i></h2>
+      <h2>Bonjour, {{ getNomUtilisateur }} <i class="bi bi-hand-thumbs-up"></i></h2>
       <p>Voici un aperçu de vos tâches aujourd'hui.</p>
     </div>
     <div class="topbar-actions">
@@ -17,19 +17,15 @@
 
   <!-- 4 CARTES STATS comme ta capture -->
   <div class="stats-grid">
-    <div *ngFor="let statut of statuts" class="statut-card"
-      [class.active]="statutSelectionne === statut"
-      (click)="choisirStatut(statut)">
-       <span class="nombre">{{ compter(statut) }}</span>
-       <span class="label">{{ statut }}</span>
+    <div class="stat-card" [class.active]="statutSelectionne === null" (click)="choisirStatut(null)">
       <div class="stat-top">
         <span class="icon-circle teal"><i class="bi bi-list-task"></i></span>
         <div>
           <span class="stat-label">Total tâches</span>
-          <strong>{{ tachesFiltrees.length }}</strong>
+          <strong>{{ taches.length }}</strong>
         </div>
       </div>
-      <span class="stat-sub">{{ taches.length }} tâche(s) au total</span>
+      <span class="stat-sub">{{ tachesFiltrees.length }} affichée(s)</span>
     </div>
 
     <div class="stat-card" *ngFor="let s of statuts | slice:0:3" (click)="choisirStatut(s)" [class.active]="statutSelectionne === s">

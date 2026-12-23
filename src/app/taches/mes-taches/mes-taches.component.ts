@@ -109,7 +109,7 @@ export class MesTachesComponent implements OnInit{
     return this.taches.filter(t => t.statut === statut).length;
   }
 
-  choisirStatut(statut: Statut) {
+  choisirStatut(statut: Statut | null) {
     this.statutSelectionne = this.statutSelectionne === statut ? null : statut;
     this.filtreStatut = this.statutSelectionne ?? '';
     this.pageActuelle = 1;
