@@ -9,6 +9,7 @@ import { TypeTache } from '../../core/enums/type-tache.enum';
 import { Statut } from '../../core/enums/statut.enum';
 import { PersonneDto } from '../../core/dtos/personne.dto';
 import { Priorite } from '../../core/enums/priorite.enum';
+import { PersonneService } from '../../services/personne.service';
 
 @Component({
   selector: 'app-mes-taches',
@@ -51,13 +52,14 @@ export class MesTachesComponent implements OnInit{
   private isBrowser: boolean;
 
   today = new Date();
-  nomUtilisateur = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')!).prenom : '';
+  nomUtilisateur = '';
   periode: 2 | 6 | 12 = 6;
 
   constructor(
     @Inject(PLATFORM_ID) platformId: Object,
     private tacheService: TacheService,
-    private tokenService: TokenServiceService
+    private tokenService: TokenServiceService,
+    private authService: PersonneService
   ){ this.isBrowser = isPlatformBrowser(platformId);}
 
   ngOnInit(): void {
@@ -70,6 +72,16 @@ export class MesTachesComponent implements OnInit{
       this.error = 'Utilisateur non connecté';
       this.loading = false;
       return;
+    }
+
+    this.nomUtilisateur = this.tokenService.getPrenomNom();
+
+    // 2. Si le token n'a pas le prénom/nom, on appelle le backend
+    if (!this.nomUtilisateur) {
+      this.authService.personneConnecter().subscribe({
+        next: (p) => this.nomUtilisateur = `${p.prenoms ?? ''} ${p.nom ?? ''}`.trim(),
+        error: () => this.nomUtilisateur = ''
+      });
     }
 
     this.listerMesTaches();
