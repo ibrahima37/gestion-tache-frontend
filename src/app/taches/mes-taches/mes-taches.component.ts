@@ -50,6 +50,9 @@ export class MesTachesComponent implements OnInit{
   
   private isBrowser: boolean;
 
+  today = new Date();
+  nomUtilisateur = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')!).prenom : '';
+
   constructor(
     @Inject(PLATFORM_ID) platformId: Object,
     private tacheService: TacheService,
@@ -69,6 +72,13 @@ export class MesTachesComponent implements OnInit{
     }
 
     this.listerMesTaches();
+  }
+
+  getIconStatut(statut: string): string {
+    if (statut.includes('COURS')) return 'bi-hourglass-split';
+    if (statut.includes('TERMIN')) return 'bi-check-circle-fill';
+    if (statut.includes('RETARD')) return 'bi-exclamation-triangle-fill';
+    return 'bi-list-task';
   }
 
   listerMesTaches(): void {
