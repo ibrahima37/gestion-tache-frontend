@@ -86,7 +86,20 @@
             </td>
             <td>{{ getNomUtilisateur(t) }}</td>
             <td><span class="badge type">{{ t.typeTache }}</span></td>
-            <td><span class="badge" [ngClass]="t.statut">{{ t.statut }}</span></td>
+            <!--<td><span class="badge" [ngClass]="t.statut">{{ t.statut }}</span></td>-->
+            <td>
+              <select
+                class="statut-select"
+                [ngClass]="t.statut"
+                [value]="t.statut"
+                [disabled]="t.statut === statut.TERMINEE || t.statut === statut.REJETEE"
+                (change)="changerStatut(t, $event)">
+
+                <option *ngFor="let s of statutsAutorises(t)" [value]="s">
+                  {{ s }}
+                </option>
+              </select>
+            </td>
             <td><span class="badge" [ngClass]="t.priorite">{{ t.priorite }}</span></td>
             <td>{{ t.dateFin | date:'dd/MM/yyyy' }}</td>
             <td>
@@ -149,31 +162,6 @@
       </div>
     </div>
 
-    <!-- DROITE : PROCHAINES ÉCHÉANCES -->
-    <!-- <div class="chart-card">
-      <div class="chart-header">
-        <h4><i class="bi bi-calendar-event"></i> Prochaines échéances</h4>
-        <a class="voir-tous" (click)="resetFiltres()">Voir tous <i class="bi bi-arrow-right"></i></a>
-      </div>
-
-      <div *ngIf="prochainesEcheances.length === 0" class="empty-echeance">
-        Aucune échéance à venir.
-      </div>
-
-      <div class="echeance-list">
-        <div class="echeance-item" *ngFor="let t of prochainesEcheances">
-          <div class="echeance-date">
-            <strong>{{ t.dateFin | date:'dd' }}</strong>
-            <span>{{ t.dateFin | date:'MMM' }}</span>
-          </div>
-          <div class="echeance-info">
-            <strong>{{ t.titre }}</strong>
-            <small>{{ getNomUtilisateur(t) }} - {{ t.priorite }}</small>
-          </div>
-          <span class="badge" [ngClass]="t.statut">{{ t.statut }}</span>
-        </div>
-      </div>
-    </div> -->
     <!-- ===== HISTOGRAMME - à la place de Prochaines échéances ===== -->
     <div class="chart-card">
       <div class="chart-header">

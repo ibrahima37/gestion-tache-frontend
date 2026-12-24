@@ -823,3 +823,19 @@ $shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
     strong { font-size: 14px; color: $text-dark; }
   }
 }
+
+.statut-select {
+  border: none;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+
+  &.EN_ATTENTE { background: #fef3d8; color: #b77900; }
+  &.EN_COURS { background: #e1efff; color: #1c6dd9; }
+  &.EN_REVISION { background: #f1e5fa; color: #7d3c98; }
+  &.TERMINEE { background: #d9f2f1; color: #0e7c7b; cursor: not-allowed; }
+  &.REJETEE { background: #fdecea; color: #c0392b; cursor: not-allowed; }
+}

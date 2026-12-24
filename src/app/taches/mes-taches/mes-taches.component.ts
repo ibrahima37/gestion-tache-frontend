@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Inject, Input, OnInit, Output, PLATFORM_ID } from '@angular/core';
-import { TacheDto } from '../../core/dtos/tache.dto';
+import { ModifierStatutTacheDto, TacheDto } from '../../core/dtos/tache.dto';
 import { TacheService } from '../../services/tache.service';
 import { TokenServiceService } from '../../services/token-service.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
@@ -85,6 +85,46 @@ export class MesTachesComponent implements OnInit{
     }
 
     this.listerMesTaches();
+  }
+
+  statutsAutorises(t: TacheDto): Statut[] {
+    switch (t.statut) {
+      case Statut.EN_ATTENTE:
+        return [Statut.EN_ATTENTE, Statut.EN_COURS, Statut.REJETEE];
+      case Statut.EN_COURS:
+        return [Statut.EN_COURS, Statut.EN_REVISION, Statut.REJETEE];
+      case Statut.EN_REVISION:
+        return [Statut.EN_REVISION, Statut.EN_COURS];
+      default: // TERMINEE, REJETEE
+        return [t.statut];
+    }
+  }
+
+  changerStatut(t: TacheDto, event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    const nouveauStatut = select.value as Statut;
+    const ancienStatut = t.statut;
+
+    if (!t.id || nouveauStatut === ancienStatut) return;
+
+    if (nouveauStatut === Statut.REJETEE &&
+        !confirm('Rejeter cette tâche ? Cela signifie que vous ne la comprenez pas ou ne pouvez pas la réaliser.')) {
+      select.value = ancienStatut;
+      return;
+    }
+
+    const dto: ModifierStatutTacheDto = { statut: nouveauStatut };
+
+    this.tacheService.modifierStatut(t.id, dto).subscribe({
+      next: (updated) => {
+        const index = this.taches.findIndex(x => x.id === updated.id);
+        if (index !== -1) this.taches[index] = updated;
+      },
+      error: (err) => {
+        select.value = ancienStatut;
+        alert(err.error?.message ?? 'Impossible de modifier le statut');
+      }
+    });
   }
 
   getIconStatut(statut: string): string {
