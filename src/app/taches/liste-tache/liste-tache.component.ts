@@ -255,4 +255,9 @@ export class ListeTacheComponent implements OnInit{
       }
     });
   }
+
+  peutSupprimer(t: TacheDto): boolean {
+    return t.typeTache !== TypeTache.ATTRIBUEE
+        && t.statut !== Statut.TERMINEE;
+  }
 }

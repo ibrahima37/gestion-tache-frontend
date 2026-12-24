@@ -80,8 +80,8 @@
               <i class="bi bi-person-check"></i>
             </button>
             <button class="btn-delete"
-              title="Supprimer"
-              [disabled]="peutReattribuer(t) || t.statut === statut.TERMINEE"
+              [title]="peutSupprimer(t) ? 'Supprimer' : 'Une tâche attribuée ne peut pas être supprimée'"
+              [disabled]="!peutSupprimer(t)"
               (click)="demanderSuppression(t)">
               <i class="bi bi-trash"></i>
             </button>
