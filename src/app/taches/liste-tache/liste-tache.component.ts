@@ -32,6 +32,7 @@ export class ListeTacheComponent implements OnInit{
 
   statutSelectionne: Statut | null = null;
   statut = Statut;
+  typeTache = TypeTache;
   statuts: Statut[] = Object.values(this.statut) as Statut[];
 
   // Pour les selects
