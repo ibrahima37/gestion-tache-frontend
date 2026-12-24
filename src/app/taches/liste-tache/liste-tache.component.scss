@@ -113,146 +113,137 @@
 
 // ===== TABLEAU =====
 .table-container {
-  overflow-x: auto;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(18px);
-  padding: 6px;
-}
+  @include card;
+  padding: 20px;
+  overflow-x: auto; // ✅ scroll horizontal sur petit écran
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px; // ✅ évite que les colonnes s'écrasent
 
-  th {
-    padding: 14px 16px;
-    color: rgba(255, 255, 255, 0.8);
+    thead th {
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: $text-th;
+      padding: 12px 10px;
+      border-bottom: 1px solid #eef2f4;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      transition: background 0.15s;
+
+      &:hover { background: $bg-soft; }
+    }
+
+    tbody td {
+      padding: 14px 10px;
+      border-bottom: 1px solid $bg-soft;
+      font-size: 14px;
+      color: $text-dark;
+      vertical-align: middle;
+
+      small { color: $text-muted; }
+
+      // Description trop longue = coupée avec ...
+      &:nth-child(2) {
+        max-width: 220px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: $text-muted;
+      }
+    }
+  }
+
+  .badge {
+    padding: 6px 12px;
+    border-radius: 20px;
     font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    font-weight: 700;
     white-space: nowrap;
+
+    &.type { @include badge-pill($teal-light, $teal); }
+
+    // Statuts
+    &.EN_ATTENTE { @include badge-pill($orange-light, #9a6b00); }
+    &.EN_COURS { @include badge-pill($blue-light, $blue); }
+    &.EN_REVISION { @include badge-pill(#f1e5fa, #7d3c98); }
+    &.TERMINEE { @include badge-pill($green-light, $green); }
+    &.REJETEE { @include badge-pill($red-light, $red); }
+
+    // Priorités
+    &.HAUTE { @include badge-pill($red-light, #842029); }
+    &.MOYENNE { @include badge-pill($orange-light, #664d03); }
+    &.BASSE { @include badge-pill(#d1e7dd, #0f5132); }
   }
 
-  td {
-    padding: 13px 16px;
-    color: #fff;
-    font-size: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  tbody tr {
-    cursor: pointer;
-    transition: background 0.15s;
-
-    &:hover { background: rgba(255, 255, 255, 0.08); }
-    &:last-child td { border-bottom: none; }
-  }
-}
-
-// ===== BADGES =====
-.badge {
-  display: inline-block;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  border: 1px solid transparent;
-
-  // Statuts - adapte aux noms de ton enum
-  &.EN_ATTENTE{
-    background: rgba(251, 191, 36, 0.15);
-    border-color: rgba(251, 191, 36, 0.4);
-    color: #fde68a;
-  }
-  &.EN_COURS{
-    background: rgba(34, 211, 238, 0.15);
-    border-color: rgba(34, 211, 238, 0.4);
-    color: #a5f3fc;
-  }
-  &.EN_REVISION {
-    background: rgba(183, 231, 7, 0.15);
-    border-color: rgba(149, 235, 11, 0.4);
-    color: #a5f3fc;
-  }
-  &.TERMINEE{
-    background: rgba(34, 197, 94, 0.15);
-    border-color: rgba(34, 197, 94, 0.4);
-    color: #bbf7d0;
-  }
-  &.REJETE {
-    background: rgba(244, 63, 94, 0.15);
-    border-color: rgba(244, 63, 94, 0.4);
-    color: #fda4af;
-  }
-
-  // Priorités
-  &.HAUTE, &.URGENTE {
-    background: rgba(244, 63, 94, 0.15);
-    border-color: rgba(244, 63, 94, 0.4);
-    color: #fda4af;
-  }
-  &.MOYENNE {
-    background: rgba(251, 191, 36, 0.15);
-    border-color: rgba(251, 191, 36, 0.4);
-    color: #fde68a;
-  }
-  &.BASSE {
-    background: rgba(34, 211, 238, 0.15);
-    border-color: rgba(34, 211, 238, 0.4);
-    color: #a5f3fc;
-  }
-
-  // Type
-  &.type {
-    background: rgba(168, 85, 247, 0.15);
-    border-color: rgba(168, 85, 247, 0.4);
-    color: #ddd6fe;
-  }
-}
-
-// ===== ACTIONS =====
-.actions-content {
-  display: flex;
-  gap: 10px;
-  white-space: nowrap;
-  .btn-assign { background: rgba(168, 85, 247, 0.25); }
-
-  button {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: none;
-    cursor: pointer;
+  .actions-content {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    color: #fff;
-    transition: transform 0.15s;
+    gap: 8px;
 
-    &:hover { transform: scale(1.1); }
+    button {
+      width: 34px;
+      height: 34px;
+      border-radius: $radius-sm;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+
+      &:hover:not(:disabled) { transform: scale(1.08); }
+
+      &:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+    }
+
+    .btn-primary { background: $blue-light; color: $blue; }
+    .btn-assign { background: $teal-light; color: $teal; }
+    .btn-delete { background: $red-light; color: $red; }
   }
 
-  .btn-view { background: rgba(34, 211, 238, 0.25); }
-  .btn-delete { background: rgba(244, 63, 94, 0.25); }
-}
+  .empty {
+    text-align: center;
+    padding: 30px;
+    color: $text-th;
+  }
 
-.empty {
-  padding: 30px 0;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 14px;
-}
+  .pagination {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: 16px;
+    flex-wrap: wrap;
 
-// Responsive
-@media (max-width: 768px) {
-  :host { padding: 12px; }
-  .statut-card { min-width: calc(50% - 8px); }
+    .btn-page {
+      width: 34px;
+      height: 34px;
+      border-radius: $radius-sm;
+      border: 1px solid $border;
+      background: $bg-card;
+      cursor: pointer;
+
+      &.active {
+        background: $teal;
+        color: #fff;
+        border-color: $teal;
+      }
+
+      &:disabled { opacity: 0.4; cursor: not-allowed; }
+    }
+
+    .info-page {
+      margin-left: 10px;
+      font-size: 13px;
+      color: $text-muted;
+    }
+  }
 }
 
 .modal-overlay {
@@ -326,55 +317,6 @@ table {
   background: linear-gradient(90deg, #06b6d4, #a855f7, #ec4899);
   color: #fff;
   box-shadow: 0 8px 20px rgba(168, 85, 247, 0.4);
-}
-
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 16px;
-}
-
-.btn-page {
-  min-width: 36px;
-  height: 36px;
-  border: 1px solid #e2e8f0;
-  background: white;
-  border-radius: 8px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 500;
-}
-
-.btn-page:hover:not(:disabled) {
-  background: #f1f5f9;
-}
-
-.btn-page.active {
-  background: #0ea5e9;
-  color: white;
-  border-color: #0ea5e9;
-}
-
-.btn-page:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.info-page {
-  margin-left: 12px;
-  font-size: 13px;
-  color: #64748b;
-}
-
-.btn:disabled,
-.btn-delete:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-  pointer-events: none;
 }
 
 .modal-overlay {
