@@ -41,6 +41,10 @@ export class ListeTacheComponent implements OnInit{
   tacheAAttribuer: TacheDto | null = null;
   personneSelectionnee: string = '';
 
+  // Pour la modale de ré-attribution
+  tacheAReattribuer: TacheDto | null = null;
+  personneSelectionneeId: string = '';
+
   // FILTRES
   filtreUtilisateur: string = ''; // '' = Tous
   filtreStatut: string = '';
@@ -211,4 +215,44 @@ export class ListeTacheComponent implements OnInit{
     });
   }
 
+  peutReattribuer(t: TacheDto): boolean {
+    return t.statut === Statut.REJETEE
+        && t.typeTache === TypeTache.ATTRIBUEE;
+  }
+
+  ouvrirReattribution(t: TacheDto): void {
+    if (!this.peutReattribuer(t)) return;
+    this.tacheAReattribuer = t;
+    this.personneSelectionneeId = '';
+  }
+
+  fermerReattribution(): void {
+    this.tacheAReattribuer = null;
+    this.personneSelectionneeId = '';
+  }
+
+  confirmerReattribution(): void {
+    if (!this.tacheAReattribuer?.id || !this.personneSelectionneeId) return;
+
+    // Pas au même utilisateur qui l'a rejetée
+    if (this.personneSelectionneeId === this.tacheAReattribuer.assignedId) {
+      alert('Choisissez un autre utilisateur, celui-ci a déjà rejeté la tâche.');
+      return;
+    }
+
+    this.tacheService.reattribuerTache(
+      this.tacheAReattribuer.id,
+      this.personneSelectionneeId
+    ).subscribe({
+      next: (updated) => {
+        const index = this.taches.findIndex(x => x.id === updated.id);
+        if (index !== -1) this.taches[index] = updated;
+        this.fermerReattribution();
+      },
+      error: (err) => {
+        alert(err.error?.message ?? 'Impossible de ré-attribuer la tâche');
+        console.error(err);
+      }
+    });
+  }
 }

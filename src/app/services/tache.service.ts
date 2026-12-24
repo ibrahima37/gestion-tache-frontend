@@ -23,6 +23,10 @@ export class TacheService {
     return this.http.patch<TacheDto>(`${this.baseUrl}/${id}/attribution/${personneId}`, {});
   }
 
+  reattribuerTache(id: string, personneId: string): Observable<TacheDto> {
+    return this.http.patch<TacheDto>(`${this.baseUrl}/${id}/reattribuer/${personneId}`,{});
+  }
+
   // Lister toutes les tâches
   listerTaches(): Observable<TacheDto[]> {
     return this.http.get<TacheDto[]>(this.baseUrl);

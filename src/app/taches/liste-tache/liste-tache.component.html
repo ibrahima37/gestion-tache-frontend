@@ -70,13 +70,19 @@
         <td>{{ t.dateFin | date:'dd/MM/yyyy HH:mm' }}</td>
         <td>
           <div class="actions-content" (click)="$event.stopPropagation()">
-            <button [routerLink]="['/taches', t.id, 'rapport']" class="btn btn-primary" title="Faire un rapport">
-              <i class="bi bi-eye"></i>
+            <button class="btn btn-primary"
+              title="Ré-attribuer la tâche"
+              [disabled]="!peutReattribuer(t)"
+              (click)="ouvrirReattribution(t)">
+              <i class="bi bi-person-check"></i>
             </button>
             <button class="btn-assign" (click)="ouvrirModalAttribution(t)" title="Attribuer">
               <i class="bi bi-person-check"></i>
             </button>
-            <button class="btn-delete" (click)="demanderSuppression(t)" title="Supprimer">
+            <button class="btn-delete"
+              title="Supprimer"
+              [disabled]="peutReattribuer(t) || t.statut === statut.TERMINEE"
+              (click)="demanderSuppression(t)">
               <i class="bi bi-trash"></i>
             </button>
           </div>
@@ -133,6 +139,33 @@
         (click)="confirmerAttribution()"
         [disabled]="!personneSelectionnee">
         Attribuer
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE REATTRIBUTION -->
+<div class="modal-overlay" *ngIf="tacheAReattribuer" (click)="fermerReattribution()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <h4><i class="bi bi-person-check"></i> Ré-attribuer la tâche</h4>
+    <p><strong>{{ tacheAReattribuer.titre }}</strong> a été rejetée. Choisissez un autre utilisateur :</p>
+
+    <select class="form-select" [(ngModel)]="personneSelectionneeId">
+      <option value="">-- Choisir un utilisateur --</option>
+      <option *ngFor="let p of personne"
+              [value]="p.id"
+              [disabled]="p.id === tacheAReattribuer.assignedId">
+        {{ p.prenoms }} {{ p.nom }}
+        {{ p.id === tacheAReattribuer.assignedId ? '(a rejeté)' : '' }}
+      </option>
+    </select>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" (click)="fermerReattribution()">Annuler</button>
+      <button class="btn btn-primary"
+              [disabled]="!personneSelectionneeId"
+              (click)="confirmerReattribution()">
+        Ré-attribuer
       </button>
     </div>
   </div>
