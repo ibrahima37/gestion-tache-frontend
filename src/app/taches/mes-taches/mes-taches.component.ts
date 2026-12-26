@@ -330,4 +330,41 @@ export class MesTachesComponent implements OnInit{
     const variance = durees.reduce((a, b) => a + Math.pow(b - moyenne, 2), 0) / durees.length;
     return { moyenne: Math.round(moyenne * 10) / 10, ecart: Math.round(Math.sqrt(variance) * 10) / 10 };
   }
+
+  // Courbe normale réelle, calculée depuis moyenne + écart-type
+  get courbeNormalePath(): string {
+    const bins = this.histogramBins;
+    if (this.taches.length === 0 || bins.length === 0) return '';
+
+    const { moyenne, ecart } = this.statsHistogram;
+    const sigma = Math.max(ecart, 0.5); // évite la division par 0 si toutes les durées sont égales
+
+    const xMax = bins[bins.length - 1].max;      // fin de la dernière tranche, ex: 16j
+    const largeurBin = bins[0].max - bins[0].min; // ex: 2j
+    const n = this.taches.length;
+
+    const points: string[] = [];
+    const nbPoints = 100;
+
+    for (let i = 0; i <= nbPoints; i++) {
+      const x = (i / nbPoints) * xMax; // durée en jours
+
+      // Densité de la loi normale : f(x)
+      const densite = (1 / (sigma * Math.sqrt(2 * Math.PI)))
+        * Math.exp(-Math.pow(x - moyenne, 2) / (2 * sigma * sigma));
+
+      // Convertie en nombre de tâches attendu dans une tranche
+      const effectifAttendu = densite * n * largeurBin;
+
+      // Même échelle que les barres : maxHistogram = 100% de hauteur
+      const hauteurPct = (effectifAttendu / this.maxHistogram) * 100;
+
+      const svgX = (x / xMax) * 100;
+      const svgY = 100 - Math.min(hauteurPct, 100); // SVG : y=0 en haut, y=100 en bas
+
+      points.push(`${i === 0 ? 'M' : 'L'}${svgX.toFixed(2)},${svgY.toFixed(2)}`);
+    }
+
+    return points.join(' ');
+  }
 }

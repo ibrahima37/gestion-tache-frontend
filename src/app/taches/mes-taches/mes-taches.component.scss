@@ -799,6 +799,7 @@ $shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
 
   .hist-curve {
     position: absolute;
+    inset: 0;
     top: 0;
     left: 0;
     width: 100%;

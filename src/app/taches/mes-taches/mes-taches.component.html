@@ -200,8 +200,9 @@
 
         <!-- Courbe normale par-dessus - comme ton image -->
         <svg class="hist-curve" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d="M0,95 C20,95 35,20 50,15 C65,20 80,95 100,95"
-                fill="none" stroke="#0f3555" stroke-width="1.5" />
+          <path [attr.d]="courbeNormalePath"
+                fill="none" stroke="#0f3555" stroke-width="1.5"
+                vector-effect="non-scaling-stroke" />
         </svg>
       </div>
 
