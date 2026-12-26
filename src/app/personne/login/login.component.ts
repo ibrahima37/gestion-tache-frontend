@@ -40,7 +40,17 @@ export class LoginComponent {
           prenoms: res.prenoms, 
           profils: res.profils
         });
-        this.router.navigate(['/dashboard'])
+         // ✅ Redirection selon le profil
+        const profils = (res.profils ?? []).map((p: any) =>
+          (p.nomProfil ?? p).toString().toUpperCase().replace(/[\s-]/g, '_')
+        );
+
+        const estAdmin = profils.includes('SUPER_ADMIN')
+          || profils.includes('SUPERADMIN')
+          || profils.includes('ADMIN');
+
+        this.router.navigate([estAdmin ? '/taches/liste' : '/dashboard']);
+        //this.router.navigate(['/dashboard'])
       },
       error: () => this.error = 'Email ou mot de passe incorrecte'
     });
