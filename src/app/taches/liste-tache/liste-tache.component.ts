@@ -74,6 +74,17 @@ export class ListeTacheComponent implements OnInit{
     this.chargerUtilisateurs();
   }
 
+  getIconStatut(statut: string): string {
+    switch (statut) {
+      case Statut.EN_ATTENTE: return 'bi-hourglass-split';
+      case Statut.EN_COURS: return 'bi-arrow-repeat';
+      case Statut.EN_REVISION: return 'bi-eye-fill';
+      case Statut.TERMINEE: return 'bi-check-circle-fill';
+      case Statut.REJETEE: return 'bi-x-circle-fill';
+      default: return 'bi-list-task';
+    }
+  }
+
   selectTache(id: string | undefined) {
     if(!id) return;
     this.tacheSelected.emit(id);
@@ -127,7 +138,7 @@ export class ListeTacheComponent implements OnInit{
     return this.taches.filter(t => t.statut === statut).length;
   }
 
-  choisirStatut(statut: Statut) {
+  choisirStatut(statut: Statut | null) {
     this.statutSelectionne = this.statutSelectionne === statut ? null : statut;
     this.filtreStatut = this.statutSelectionne ?? '';
     this.pageActuelle = 1;
