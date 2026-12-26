@@ -1,128 +1,137 @@
-<div class="statut-container">
-  <div *ngFor="let statut of statuts" class="statut-card"
-    [class.active]="statutSelectionne === statut"
-    (click)="choisirStatut(statut)">
-    <span class="nombre">{{ compter(statut) }}</span>
-    <span class="label">{{ statut }}</span>
+<div class="taches-page">
+
+  <!-- HEADER -->
+  <div class="topbar">
+    <div>
+      <h2>Bonjour, {{ nomUtilisateur }} <i class="bi bi-hand-thumbs-up"></i></h2>
+      <p>Voici un aperçu de vos tâches aujourd'hui.</p>
+    </div>
+    <div class="topbar-actions">
+      <div class="search-pill">
+        <i class="bi bi-search"></i>
+        <input type="text" [(ngModel)]="recherche" (ngModelChange)="pageActuelle = 1" placeholder="Rechercher une tâche...">
+      </div>
+      <button class="btn-date"><i class="bi bi-calendar-event"></i> {{ today | date:'EEEE d MMMM yyyy' }}</button>
+    </div>
   </div>
-</div>
 
-<!-- FILTRES -->
-<div class="filtres">
-  <input type="text" [(ngModel)]="recherche" (ngModelChange)="pageActuelle = 1" placeholder="🔍 Rechercher une tâche...">
+  <!-- CARTES STATS : Total + 1 par statut -->
+  <div class="stats-grid">
+    <div class="stat-card" [class.active]="statutSelectionne === null" (click)="choisirStatut(null)">
+      <div class="stat-top">
+        <span class="icon-circle teal"><i class="bi bi-list-task"></i></span>
+        <div>
+          <span class="stat-label">Total tâches</span>
+          <strong>{{ taches.length }}</strong>
+        </div>
+      </div>
+      <span class="stat-sub">{{ tachesFiltrees.length }} affichée(s)</span>
+    </div>
 
-  <!-- UTILISATEUR -->
-  <select [(ngModel)]="filtreUtilisateur" (ngModelChange)="pageActuelle = 1">
-    <option value="">Tous les utilisateurs</option>
-    <option *ngFor="let u of personne" [value]="u.id">
-      {{ u.prenoms }} {{ u.nom }}
-    </option>
-  </select>
-
-  <!-- TYPE -->
-  <select [(ngModel)]="filtreType" (ngModelChange)="pageActuelle = 1">
-    <option value="">Tous les types</option>
-    <option *ngFor="let t of typeTaches" [value]="t">{{ t }}</option>
-  </select>
-
-  <!-- PRIORITE / ETAT -->
-  <select [(ngModel)]="filtrePriorite" (ngModelChange)="pageActuelle = 1">
-    <option value="">Toutes les priorités</option>
-    <option *ngFor="let p of priorites" [value]="p">{{ p }}</option>
-  </select>
-
-  <button (click)="resetFiltres()">Réinitialiser</button>
-</div>
-
-<!-- TABLEAU -->
-<div class="table-container">
-  <table>
-    <thead>
-      <tr>
-        <th>Titre</th>
-        <th>Description</th>
-        <th>Utilisateur</th>
-        <th>Type</th>
-        <th>Statut</th>
-        <th>Priorité</th>
-        <th>Date Début</th>
-        <th>Date Fin</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let t of tachesPaginees">
-        <td><strong>{{ t.titre }}</strong></td>
-        <td>{{ t.description }}</td>
-        <td>{{ getNomUtilisateur(t) }}</td>
-        <td><span class="badge type">{{ t.typeTache }}</span></td>
-        <td>
-          <span class="badge" [ngClass]="t.statut">
-            {{ t.statut }}
-          </span>
-        </td>
-        <td>
-          <span class="badge" [ngClass]="t.priorite">
-            {{ t.priorite }}
-          </span>
-        </td>
-        <td>{{ t.dateDebut | date:'dd/MM/yyyy HH:mm' }}</td>
-        <td>{{ t.dateFin | date:'dd/MM/yyyy HH:mm' }}</td>
-        <td>
-          <div class="actions-content" (click)="$event.stopPropagation()">
-            <button class="btn btn-primary"
-              title="Ré-attribuer la tâche"
-              [disabled]="!peutReattribuer(t)"
-              (click)="ouvrirReattribution(t)">
-              <i class="bi bi-person-check"></i>
-            </button>
-            <button class="btn-assign" 
-              title="Attribuer"
-              [disabled]="t.typeTache === typeTache.ATTRIBUEE"
-              (click)="ouvrirModalAttribution(t)">
-              <i class="bi bi-person-plus"></i>
-            </button>
-            <button class="btn-delete"
-              [title]="peutSupprimer(t) ? 'Supprimer' : 'Une tâche attribuée ne peut pas être supprimée'"
-              [disabled]="!peutSupprimer(t)"
-              (click)="demanderSuppression(t)">
-              <i class="bi bi-trash"></i>
-            </button>
-          </div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-
-  <p *ngIf="tachesFiltrees.length === 0" class="empty">
-    Aucune tâche trouvée avec ces filtres.
-  </p>
-
-  <div *ngIf="totalPages > 1" class="pagination">
-    <button (click)="changerPage(pageActuelle - 1)" [disabled]="pageActuelle === 1" class="btn-page">
-      <i class="bi bi-chevron-left"></i>
-    </button>
-
-    <button *ngFor="let p of pages"
-      (click)="changerPage(p)"
-      [class.active]="p === pageActuelle"
-      class="btn-page">
-      {{ p }}
-    </button>
-
-    <button (click)="changerPage(pageActuelle + 1)" [disabled]="pageActuelle === totalPages" class="btn-page">
-      <i class="bi bi-chevron-right"></i>
-    </button>
-
-    <span class="info-page">
-      Page {{ pageActuelle }} / {{ totalPages }} - {{ tachesFiltrees.length }} tâche(s)
-    </span>
+    <div class="stat-card" *ngFor="let s of statuts" (click)="choisirStatut(s)" [class.active]="statutSelectionne === s">
+      <div class="stat-top">
+        <span class="icon-circle" [ngClass]="s">
+          <i class="bi" [ngClass]="getIconStatut(s)"></i>
+        </span>
+        <div>
+          <span class="stat-label">{{ s }}</span>
+          <strong>{{ compter(s) }}</strong>
+        </div>
+      </div>
+      <span class="stat-sub">Cliquer pour filtrer</span>
+    </div>
   </div>
-</div>
 
-<div class="charts-grid">
+  <!-- TABLEAU DANS UNE CARTE -->
+  <div class="table-card">
+    <div class="table-header">
+      <h4><i class="bi bi-kanban"></i> Liste des tâches <span class="badge-count">{{ tachesFiltrees.length }}</span></h4>
+      <a class="voir-tous" (click)="resetFiltres()">Réinitialiser <i class="bi bi-arrow-right"></i></a>
+    </div>
 
-    <!-- GAUCHE : ÉVOLUTION -->
+    <!-- FILTRES -->
+    <div class="filtres">
+      <select [(ngModel)]="filtreUtilisateur" (ngModelChange)="pageActuelle = 1">
+        <option value="">Tous les utilisateurs</option>
+        <option *ngFor="let u of personne" [value]="u.id">
+          {{ u.prenoms }} {{ u.nom }}
+        </option>
+      </select>
+      <select [(ngModel)]="filtreType" (ngModelChange)="pageActuelle = 1">
+        <option value="">Tous les types</option>
+        <option *ngFor="let t of typeTaches" [value]="t">{{ t }}</option>
+      </select>
+      <select [(ngModel)]="filtrePriorite" (ngModelChange)="pageActuelle = 1">
+        <option value="">Toutes les priorités</option>
+        <option *ngFor="let p of priorites" [value]="p">{{ p }}</option>
+      </select>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Titre</th>
+            <th>Description</th>
+            <th>Utilisateur</th>
+            <th>Type</th>
+            <th>Statut</th>
+            <th>Priorité</th>
+            <th>Date Début</th>
+            <th>Date Fin</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of tachesPaginees">
+            <td><strong>{{ t.titre }}</strong></td>
+            <td>{{ t.description }}</td>
+            <td>{{ getNomUtilisateur(t) }}</td>
+            <td><span class="badge type">{{ t.typeTache }}</span></td>
+            <td><span class="badge" [ngClass]="t.statut">{{ t.statut }}</span></td>
+            <td><span class="badge" [ngClass]="t.priorite">{{ t.priorite }}</span></td>
+            <td>{{ t.dateDebut | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ t.dateFin | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <div class="actions-content" (click)="$event.stopPropagation()">
+                <button class="btn-icon blue"
+                  title="Ré-attribuer la tâche"
+                  [disabled]="!peutReattribuer(t)"
+                  (click)="ouvrirReattribution(t)">
+                  <i class="bi bi-person-check"></i>
+                </button>
+                <button class="btn-icon purple"
+                  title="Attribuer"
+                  [disabled]="t.typeTache === typeTache.ATTRIBUEE"
+                  (click)="ouvrirModalAttribution(t)">
+                  <i class="bi bi-person-plus"></i>
+                </button>
+                <button class="btn-icon red"
+                  [title]="peutSupprimer(t) ? 'Supprimer' : 'Une tâche attribuée ne peut pas être supprimée'"
+                  [disabled]="!peutSupprimer(t)"
+                  (click)="demanderSuppression(t)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p *ngIf="tachesFiltrees.length === 0" class="empty">Aucune tâche trouvée avec ces filtres.</p>
+    </div>
+
+    <!-- PAGINATION -->
+    <div *ngIf="totalPages > 1" class="pagination">
+      <button (click)="changerPage(pageActuelle - 1)" [disabled]="pageActuelle === 1" class="btn-page"><i class="bi bi-chevron-left"></i></button>
+      <button *ngFor="let p of pages" (click)="changerPage(p)" [class.active]="p === pageActuelle" class="btn-page">{{ p }}</button>
+      <button (click)="changerPage(pageActuelle + 1)" [disabled]="pageActuelle === totalPages" class="btn-page"><i class="bi bi-chevron-right"></i></button>
+      <span class="info-page">Page {{ pageActuelle }} / {{ totalPages }} - {{ tachesFiltrees.length }} tâche(s)</span>
+    </div>
+  </div>
+
+  <!-- ÉVOLUTION + HISTOGRAMME -->
+  <div class="charts-grid">
+
     <div class="chart-card">
       <div class="chart-header">
         <h4><i class="bi bi-bar-chart-line"></i> Évolution des tâches</h4>
@@ -134,7 +143,6 @@
       </div>
 
       <div class="chart-body">
-        <!-- Barres -->
         <div class="bars">
           <div class="bar-item" *ngFor="let val of evolutionTaches; let i = index">
             <span class="bar-value">{{ val }}</span>
@@ -145,7 +153,6 @@
           </div>
         </div>
 
-        <!-- Donut -->
         <div class="donut-wrap">
           <div class="donut" [style.--p]="tauxReussite + '%'">
             <div class="donut-center">
@@ -157,14 +164,12 @@
       </div>
     </div>
 
-    <!-- ===== HISTOGRAMME - à la place de Prochaines échéances ===== -->
     <div class="chart-card">
       <div class="chart-header">
         <h4><i class="bi bi-bar-chart"></i> Histogramme de Durée</h4>
         <span class="badge-count">Normale</span>
       </div>
 
-      <!-- Légende - tous les types -->
       <div class="legend">
         <span *ngFor="let s of statuts" class="legend-item">
           <span class="legend-color" [style.background]="couleurStatut(s)"></span>
@@ -176,12 +181,10 @@
         Aucune tâche pour l'histogramme.
       </div>
 
-      <!-- HISTOGRAMME -->
       <div class="histogram" *ngIf="taches.length > 0">
         <div class="hist-grid">
           <div class="hist-bin" *ngFor="let bin of histogramBins">
             <div class="hist-bars">
-              <!-- Une barre par statut, côte à côte -->
               <div *ngFor="let s of statuts"
                   class="hist-bar"
                   [style.height.%]="(bin.parStatut[s] / maxHistogram) * 100"
@@ -193,7 +196,6 @@
           </div>
         </div>
 
-        <!-- Courbe normale par-dessus - comme ton image -->
         <svg class="hist-curve" viewBox="0 0 100 100" preserveAspectRatio="none">
           <path [attr.d]="courbeNormalePath"
                 fill="none" stroke="#0f3555" stroke-width="1.5"
@@ -201,7 +203,6 @@
         </svg>
       </div>
 
-      <!-- Stats comme ton image : Moyenne / Ecart-type -->
       <div class="hist-stats">
         <div>
           <span>Moyenne</span>
@@ -218,6 +219,7 @@
       </div>
     </div>
   </div>
+</div>
 
 <!-- MODALE ATTRIBUTION -->
 <div class="modal-overlay" *ngIf="tacheAAttribuer" (click)="fermerModalAttribution()">
@@ -249,10 +251,13 @@
 <!-- MODALE REATTRIBUTION -->
 <div class="modal-overlay" *ngIf="tacheAReattribuer" (click)="fermerReattribution()">
   <div class="modal-card" (click)="$event.stopPropagation()">
-    <h4><i class="bi bi-person-check"></i> Ré-attribuer la tâche</h4>
+    <div class="modal-icon assign">
+      <i class="bi bi-person-check"></i>
+    </div>
+    <h3>Ré-attribuer la tâche</h3>
     <p><strong>{{ tacheAReattribuer.titre }}</strong> a été rejetée. Choisissez un autre utilisateur :</p>
 
-    <select class="form-select" [(ngModel)]="personneSelectionneeId">
+    <select class="select-modal" [(ngModel)]="personneSelectionneeId">
       <option value="">-- Choisir un utilisateur --</option>
       <option *ngFor="let p of personne"
               [value]="p.id"
@@ -263,8 +268,8 @@
     </select>
 
     <div class="modal-actions">
-      <button class="btn btn-secondary" (click)="fermerReattribution()">Annuler</button>
-      <button class="btn btn-primary"
+      <button class="btn-cancel" (click)="fermerReattribution()">Annuler</button>
+      <button class="btn-confirm-assign"
               [disabled]="!personneSelectionneeId"
               (click)="confirmerReattribution()">
         Ré-attribuer
@@ -273,17 +278,17 @@
   </div>
 </div>
 
-<!-- MODALE SUPPRESSION - C'EST CELLE QUI MANQUAIT -->
+<!-- MODALE SUPPRESSION -->
 <div class="modal-overlay" *ngIf="showConfirm" (click)="annulerSuppression()">
   <div class="modal-card" (click)="$event.stopPropagation()">
-    <div class="modal-icon" style="background: rgba(244,63,94,0.15); border-color: rgba(244,63,94,0.4); color: #fda4af;">
+    <div class="modal-icon">
       <i class="bi bi-trash"></i>
     </div>
     <h3>Supprimer la tâche ?</h3>
     <p>Voulez-vous vraiment supprimer <b>{{ tacheASupprimer?.titre }}</b> ?</p>
     <div class="modal-actions">
       <button class="btn-cancel" (click)="annulerSuppression()">Annuler</button>
-      <button class="btn-confirm-assign" style="background: #f43f5e;" (click)="confirmerSuppression()">Supprimer</button>
+      <button class="btn-confirm-delete" (click)="confirmerSuppression()">Supprimer</button>
     </div>
   </div>
 </div>
