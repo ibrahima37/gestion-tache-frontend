@@ -120,6 +120,105 @@
   </div>
 </div>
 
+<div class="charts-grid">
+
+    <!-- GAUCHE : ÉVOLUTION -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h4><i class="bi bi-bar-chart-line"></i> Évolution des tâches</h4>
+        <select [(ngModel)]="periode" class="select-periode">
+          <option [ngValue]="2">2 derniers mois</option>
+          <option [ngValue]="6">6 derniers mois</option>
+          <option [ngValue]="12">12 derniers mois</option>
+        </select>
+      </div>
+
+      <div class="chart-body">
+        <!-- Barres -->
+        <div class="bars">
+          <div class="bar-item" *ngFor="let val of evolutionTaches; let i = index">
+            <span class="bar-value">{{ val }}</span>
+            <div class="bar-track">
+              <div class="bar-fill" [style.height.%]="(val / maxEvolution) * 100"></div>
+            </div>
+            <span class="bar-label">{{ moisLabels[i] }}</span>
+          </div>
+        </div>
+
+        <!-- Donut -->
+        <div class="donut-wrap">
+          <div class="donut" [style.--p]="tauxReussite + '%'">
+            <div class="donut-center">
+              <strong>{{ tauxReussite }}%</strong>
+            </div>
+          </div>
+          <span class="donut-label">Taux de réalisation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HISTOGRAMME - à la place de Prochaines échéances ===== -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h4><i class="bi bi-bar-chart"></i> Histogramme de Durée</h4>
+        <span class="badge-count">Normale</span>
+      </div>
+
+      <!-- Légende - tous les types -->
+      <div class="legend">
+        <span *ngFor="let s of statuts" class="legend-item">
+          <span class="legend-color" [style.background]="couleurStatut(s)"></span>
+          {{ s }}
+        </span>
+      </div>
+
+      <div *ngIf="taches.length === 0" class="empty-echeance">
+        Aucune tâche pour l'histogramme.
+      </div>
+
+      <!-- HISTOGRAMME -->
+      <div class="histogram" *ngIf="taches.length > 0">
+        <div class="hist-grid">
+          <div class="hist-bin" *ngFor="let bin of histogramBins">
+            <div class="hist-bars">
+              <!-- Une barre par statut, côte à côte -->
+              <div *ngFor="let s of statuts"
+                  class="hist-bar"
+                  [style.height.%]="(bin.parStatut[s] / maxHistogram) * 100"
+                  [style.background]="couleurStatut(s)"
+                  [title]="s + ' : ' + bin.parStatut[s]">
+              </div>
+            </div>
+            <span class="hist-label">{{ bin.label }}</span>
+          </div>
+        </div>
+
+        <!-- Courbe normale par-dessus - comme ton image -->
+        <svg class="hist-curve" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path [attr.d]="courbeNormalePath"
+                fill="none" stroke="#0f3555" stroke-width="1.5"
+                vector-effect="non-scaling-stroke" />
+        </svg>
+      </div>
+
+      <!-- Stats comme ton image : Moyenne / Ecart-type -->
+      <div class="hist-stats">
+        <div>
+          <span>Moyenne</span>
+          <strong>{{ statsHistogram.moyenne }} j</strong>
+        </div>
+        <div>
+          <span>Ecart-type</span>
+          <strong>{{ statsHistogram.ecart }}</strong>
+        </div>
+        <div>
+          <span>Nombre</span>
+          <strong>{{ taches.length }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
 <!-- MODALE ATTRIBUTION -->
 <div class="modal-overlay" *ngIf="tacheAAttribuer" (click)="fermerModalAttribution()">
   <div class="modal-card" (click)="$event.stopPropagation()">
