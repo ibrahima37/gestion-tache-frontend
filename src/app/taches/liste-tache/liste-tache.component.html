@@ -38,142 +38,111 @@
   </div>
 </div>
 
-<div class="statut-container">
-  <div *ngFor="let statut of statuts" class="statut-card"
-    [class.active]="statutSelectionne === statut"
-    (click)="choisirStatut(statut)">
-    <span class="nombre">{{ compter(statut) }}</span>
-    <span class="label">{{ statut }}</span>
+<div class="table-card">
+  <div class="table-header">
+    <h4><i class="bi bi-kanban"></i> Liste des tâches <span class="badge-count">{{ tachesFiltrees.length }}</span></h4>
+    <a class="voir-tous" (click)="resetFiltres()">Réinitialiser <i class="bi bi-arrow-right"></i></a>
   </div>
-</div>
 
-<!-- FILTRES -->
-<!--<div class="filtres">
-  <input type="text" [(ngModel)]="recherche" (ngModelChange)="pageActuelle = 1" placeholder="🔍 Rechercher une tâche...">
+  <div class="filtres">
+    <select [(ngModel)]="filtreType" (ngModelChange)="pageActuelle = 1">
+      <option value="">Tous les types</option>
+      <option *ngFor="let t of typeTaches" [value]="t">{{ t }}</option>
+    </select>
+    <select [(ngModel)]="filtrePriorite" (ngModelChange)="pageActuelle = 1">
+      <option value="">Toutes les priorités</option>
+      <option *ngFor="let p of priorites" [value]="p">{{ p }}</option>
+    </select>
+    <select [(ngModel)]="filtreStatut" (ngModelChange)="pageActuelle = 1">
+      <option value="">Tous les statuts</option>
+      <option *ngFor="let s of statuts" [value]="s">{{ s }}</option>
+    </select>
+  </div>
 
-  <select [(ngModel)]="filtreUtilisateur" (ngModelChange)="pageActuelle = 1">
-    <option value="">Tous les utilisateurs</option>
-    <option *ngFor="let u of personne" [value]="u.id">
-      {{ u.prenoms }} {{ u.nom }}
-    </option>
-  </select>
+  <!-- TABLEAU -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Description</th>
+          <th>Utilisateur</th>
+          <th>Type</th>
+          <th>Statut</th>
+          <th>Priorité</th>
+          <th>Date Début</th>
+          <th>Date Fin</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of tachesPaginees">
+          <td><strong>{{ t.titre }}</strong></td>
+          <td>{{ t.description }}</td>
+          <td>{{ getNomUtilisateur(t) }}</td>
+          <td><span class="badge type">{{ t.typeTache }}</span></td>
+          <td>
+            <span class="badge" [ngClass]="t.statut">
+              {{ t.statut }}
+            </span>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="t.priorite">
+              {{ t.priorite }}
+            </span>
+          </td>
+          <td>{{ t.dateDebut | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ t.dateFin | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>
+            <div class="actions-content" (click)="$event.stopPropagation()">
+              <button class="btn btn-primary"
+                title="Ré-attribuer la tâche"
+                [disabled]="!peutReattribuer(t)"
+                (click)="ouvrirReattribution(t)">
+                <i class="bi bi-person-check"></i>
+              </button>
+              <button class="btn-assign" 
+                title="Attribuer"
+                [disabled]="t.typeTache === typeTache.ATTRIBUEE"
+                (click)="ouvrirModalAttribution(t)">
+                <i class="bi bi-person-plus"></i>
+              </button>
+              <button class="btn-delete"
+                [title]="peutSupprimer(t) ? 'Supprimer' : 'Une tâche attribuée ne peut pas être supprimée'"
+                [disabled]="!peutSupprimer(t)"
+                (click)="demanderSuppression(t)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
 
-  <select [(ngModel)]="filtreType" (ngModelChange)="pageActuelle = 1">
-    <option value="">Tous les types</option>
-    <option *ngFor="let t of typeTaches" [value]="t">{{ t }}</option>
-  </select>
+    <p *ngIf="tachesFiltrees.length === 0" class="empty">
+      Aucune tâche trouvée avec ces filtres.
+    </p>
 
-  <select [(ngModel)]="filtrePriorite" (ngModelChange)="pageActuelle = 1">
-    <option value="">Toutes les priorités</option>
-    <option *ngFor="let p of priorites" [value]="p">{{ p }}</option>
-  </select>
+    <div *ngIf="totalPages > 1" class="pagination">
+      <button (click)="changerPage(pageActuelle - 1)" [disabled]="pageActuelle === 1" class="btn-page">
+        <i class="bi bi-chevron-left"></i>
+      </button>
 
-  <button (click)="resetFiltres()">Réinitialiser</button>
-</div>-->
+      <button *ngFor="let p of pages"
+        (click)="changerPage(p)"
+        [class.active]="p === pageActuelle"
+        class="btn-page">
+        {{ p }}
+      </button>
 
-<div class="table-header">
-  <h4><i class="bi bi-kanban"></i> Liste des tâches <span class="badge-count">{{ tachesFiltrees.length }}</span></h4>
-  <a class="voir-tous" (click)="resetFiltres()">Réinitialiser <i class="bi bi-arrow-right"></i></a>
-</div>
+      <button (click)="changerPage(pageActuelle + 1)" [disabled]="pageActuelle === totalPages" class="btn-page">
+        <i class="bi bi-chevron-right"></i>
+      </button>
 
-<div class="filtres">
-  <select [(ngModel)]="filtreType" (ngModelChange)="pageActuelle = 1">
-    <option value="">Tous les types</option>
-    <option *ngFor="let t of typeTaches" [value]="t">{{ t }}</option>
-  </select>
-  <select [(ngModel)]="filtrePriorite" (ngModelChange)="pageActuelle = 1">
-    <option value="">Toutes les priorités</option>
-    <option *ngFor="let p of priorites" [value]="p">{{ p }}</option>
-  </select>
-  <select [(ngModel)]="filtreStatut" (ngModelChange)="pageActuelle = 1">
-    <option value="">Tous les statuts</option>
-    <option *ngFor="let s of statuts" [value]="s">{{ s }}</option>
-  </select>
-</div>
-
-<!-- TABLEAU -->
-<div class="table-container">
-  <table>
-    <thead>
-      <tr>
-        <th>Titre</th>
-        <th>Description</th>
-        <th>Utilisateur</th>
-        <th>Type</th>
-        <th>Statut</th>
-        <th>Priorité</th>
-        <th>Date Début</th>
-        <th>Date Fin</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let t of tachesPaginees">
-        <td><strong>{{ t.titre }}</strong></td>
-        <td>{{ t.description }}</td>
-        <td>{{ getNomUtilisateur(t) }}</td>
-        <td><span class="badge type">{{ t.typeTache }}</span></td>
-        <td>
-          <span class="badge" [ngClass]="t.statut">
-            {{ t.statut }}
-          </span>
-        </td>
-        <td>
-          <span class="badge" [ngClass]="t.priorite">
-            {{ t.priorite }}
-          </span>
-        </td>
-        <td>{{ t.dateDebut | date:'dd/MM/yyyy HH:mm' }}</td>
-        <td>{{ t.dateFin | date:'dd/MM/yyyy HH:mm' }}</td>
-        <td>
-          <div class="actions-content" (click)="$event.stopPropagation()">
-            <button class="btn btn-primary"
-              title="Ré-attribuer la tâche"
-              [disabled]="!peutReattribuer(t)"
-              (click)="ouvrirReattribution(t)">
-              <i class="bi bi-person-check"></i>
-            </button>
-            <button class="btn-assign" 
-              title="Attribuer"
-              [disabled]="t.typeTache === typeTache.ATTRIBUEE"
-              (click)="ouvrirModalAttribution(t)">
-              <i class="bi bi-person-plus"></i>
-            </button>
-            <button class="btn-delete"
-              [title]="peutSupprimer(t) ? 'Supprimer' : 'Une tâche attribuée ne peut pas être supprimée'"
-              [disabled]="!peutSupprimer(t)"
-              (click)="demanderSuppression(t)">
-              <i class="bi bi-trash"></i>
-            </button>
-          </div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-
-  <p *ngIf="tachesFiltrees.length === 0" class="empty">
-    Aucune tâche trouvée avec ces filtres.
-  </p>
-
-  <div *ngIf="totalPages > 1" class="pagination">
-    <button (click)="changerPage(pageActuelle - 1)" [disabled]="pageActuelle === 1" class="btn-page">
-      <i class="bi bi-chevron-left"></i>
-    </button>
-
-    <button *ngFor="let p of pages"
-      (click)="changerPage(p)"
-      [class.active]="p === pageActuelle"
-      class="btn-page">
-      {{ p }}
-    </button>
-
-    <button (click)="changerPage(pageActuelle + 1)" [disabled]="pageActuelle === totalPages" class="btn-page">
-      <i class="bi bi-chevron-right"></i>
-    </button>
-
-    <span class="info-page">
-      Page {{ pageActuelle }} / {{ totalPages }} - {{ tachesFiltrees.length }} tâche(s)
-    </span>
+      <span class="info-page">
+        Page {{ pageActuelle }} / {{ totalPages }} - {{ tachesFiltrees.length }} tâche(s)
+      </span>
+    </div>
   </div>
 </div>
 
