@@ -1,3 +1,17 @@
+<div class="topbar">
+  <div>
+    <h2>Bonjour, {{ nomUtilisateur }} <i class="bi bi-hand-thumbs-up"></i></h2>
+    <p>Voici un aperçu de vos tâches aujourd'hui.</p>
+  </div>
+  <div class="topbar-actions">
+    <div class="search-pill">
+      <i class="bi bi-search"></i>
+      <input type="text" [(ngModel)]="recherche" (ngModelChange)="pageActuelle = 1" placeholder="Rechercher une tâche...">
+    </div>
+    <button class="btn-date"><i class="bi bi-calendar-event"></i> {{ today | date:'EEEE d MMMM yyyy' }}</button>
+  </div>
+</div>
+
 <div class="statut-container">
   <div *ngFor="let statut of statuts" class="statut-card"
     [class.active]="statutSelectionne === statut"
