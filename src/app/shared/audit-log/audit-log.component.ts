@@ -22,6 +22,9 @@ export class AuditLogComponent implements OnInit{
   filtreAction = '';
   filtreDate = '';
 
+  pageActuelle = 1;
+  parPage = 5;
+
   actionsDisponibles: string[] = [];
 
   constructor(private auditService: AuditService) {}
@@ -92,6 +95,36 @@ export class AuditLogComponent implements OnInit{
 
   estEnLigne(log: AuditLog): boolean {
     return log.action === 'CONNEXION' && !this.estDeconnecte(log);
+  }
+
+  //ajout
+  get logFiltrees(): AuditLog[] {
+    return this.logs.filter(t => {
+      if (this.filtreAction) return false;
+      // 5. Filtre priorité = ton "Etat" ?
+      if (this.filtreUtilisateur) return false;
+      // 6. Recherche texte
+      if (this.filtreDate) return false;
+      return true;
+    });
+  }
+
+  get totalPages(): number {
+    return Math.ceil(this.logFiltrees.length / this.parPage);
+  }
+  
+  get tachesPaginees(): AuditLog[] {
+    const debut = (this.pageActuelle - 1) * this.parPage;
+    return this.logFiltrees.slice(debut, debut + this.parPage);
+  }
+
+  get pages(): number[] {
+    return Array.from({ length: this.totalPages }, (_, i) => i + 1);
+  }
+
+  changerPage(page: number) {
+    if (page < 1 || page > this.totalPages) return;
+    this.pageActuelle = page;
   }
 
 }
