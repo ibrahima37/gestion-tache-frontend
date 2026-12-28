@@ -48,10 +48,9 @@
 </div>
 
 <!-- FILTRES -->
-<div class="filtres">
+<!--<div class="filtres">
   <input type="text" [(ngModel)]="recherche" (ngModelChange)="pageActuelle = 1" placeholder="🔍 Rechercher une tâche...">
 
-  <!-- UTILISATEUR -->
   <select [(ngModel)]="filtreUtilisateur" (ngModelChange)="pageActuelle = 1">
     <option value="">Tous les utilisateurs</option>
     <option *ngFor="let u of personne" [value]="u.id">
@@ -59,20 +58,18 @@
     </option>
   </select>
 
-  <!-- TYPE -->
   <select [(ngModel)]="filtreType" (ngModelChange)="pageActuelle = 1">
     <option value="">Tous les types</option>
     <option *ngFor="let t of typeTaches" [value]="t">{{ t }}</option>
   </select>
 
-  <!-- PRIORITE / ETAT -->
   <select [(ngModel)]="filtrePriorite" (ngModelChange)="pageActuelle = 1">
     <option value="">Toutes les priorités</option>
     <option *ngFor="let p of priorites" [value]="p">{{ p }}</option>
   </select>
 
   <button (click)="resetFiltres()">Réinitialiser</button>
-</div>
+</div>-->
 
 <div class="table-header">
   <h4><i class="bi bi-kanban"></i> Liste des tâches <span class="badge-count">{{ tachesFiltrees.length }}</span></h4>
