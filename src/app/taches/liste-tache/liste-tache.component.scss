@@ -166,6 +166,57 @@ $shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
     }
   }
 
+  .table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+
+    h4 {
+      color: $text-dark;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+
+      .badge-count {
+        background: $orange;
+        color: #fff;
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 20px;
+      }
+    }
+
+    .voir-tous {
+      color: $teal;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+  }
+
+  .filtres {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+
+    select {
+      border: 1px solid $border;
+      border-radius: $radius-sm;
+      padding: 9px 12px;
+      background: $bg-card;
+      color: $text-dark;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+
+      &:focus { border-color: $teal; }
+    }
+  }
+
 :host {
   display: block;
   min-height: 100vh;
@@ -228,7 +279,7 @@ $shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
 }
 
 // ===== FILTRES =====
-.filtres {
+/*.filtres {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
@@ -277,7 +328,7 @@ $shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
 
     &:hover { transform: translateY(-2px); }
   }
-}
+}*/
 
 // ===== TABLEAU =====
 .table-container {

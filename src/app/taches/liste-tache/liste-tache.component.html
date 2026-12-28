@@ -74,6 +74,26 @@
   <button (click)="resetFiltres()">Réinitialiser</button>
 </div>
 
+<div class="table-header">
+  <h4><i class="bi bi-kanban"></i> Liste des tâches <span class="badge-count">{{ tachesFiltrees.length }}</span></h4>
+  <a class="voir-tous" (click)="resetFiltres()">Réinitialiser <i class="bi bi-arrow-right"></i></a>
+</div>
+
+<div class="filtres">
+  <select [(ngModel)]="filtreType" (ngModelChange)="pageActuelle = 1">
+    <option value="">Tous les types</option>
+    <option *ngFor="let t of typeTaches" [value]="t">{{ t }}</option>
+  </select>
+  <select [(ngModel)]="filtrePriorite" (ngModelChange)="pageActuelle = 1">
+    <option value="">Toutes les priorités</option>
+    <option *ngFor="let p of priorites" [value]="p">{{ p }}</option>
+  </select>
+  <select [(ngModel)]="filtreStatut" (ngModelChange)="pageActuelle = 1">
+    <option value="">Tous les statuts</option>
+    <option *ngFor="let s of statuts" [value]="s">{{ s }}</option>
+  </select>
+</div>
+
 <!-- TABLEAU -->
 <div class="table-container">
   <table>
