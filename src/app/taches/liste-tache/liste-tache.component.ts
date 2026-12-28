@@ -9,6 +9,7 @@ import { Priorite } from '../../core/enums/priorite.enum';
 import { PersonneService } from '../../services/personne.service';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { TokenServiceService } from '../../services/token-service.service';
 
 @Component({
   selector: 'app-liste-tache',
@@ -29,6 +30,9 @@ export class ListeTacheComponent implements OnInit{
   taches: TacheDto[] = [];
   personne: PersonneDto[] = [];
   isLoading = false;
+  loading = true;
+  error = '';
+  prenoms = '';
 
   statutSelectionne: Statut | null = null;
   statut = Statut;
@@ -65,11 +69,33 @@ export class ListeTacheComponent implements OnInit{
   constructor(
     @Inject(PLATFORM_ID) platformId: Object,
     private tacheService: TacheService,
-    private personneService: PersonneService
+    private personneService: PersonneService,
+    private tokenService: TokenServiceService,
   ){ this.isBrowser = isPlatformBrowser(platformId);}
 
   ngOnInit(): void {
     if (!this.isBrowser) return;
+    const user = this.tokenService.getUser();
+    this.prenoms = user?.prenoms ?? '';
+
+    this.personneId = user?.personneId;
+
+    if (!this.personneId) {
+      this.error = 'Utilisateur non connecté';
+      this.loading = false;
+      return;
+    }
+
+    this.nomUtilisateur = this.tokenService.getPrenomNom();
+
+    // 2. Si le token n'a pas le prénom/nom, on appelle le backend
+    if (!this.nomUtilisateur) {
+      this.personneService.personneConnecter().subscribe({
+        next: (p) => this.nomUtilisateur = `${p.prenoms ?? ''} ${p.nom ?? ''}`.trim(),
+        error: () => this.nomUtilisateur = ''
+      });
+    }
+
     this.listerTaches();
     this.chargerUtilisateurs();
   }
