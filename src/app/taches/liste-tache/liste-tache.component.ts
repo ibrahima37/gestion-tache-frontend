@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter, SimpleChanges, PLATFORM_ID, Inject } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, SimpleChanges, PLATFORM_ID, Inject, afterNextRender } from '@angular/core';
 import { TacheDto } from '../../core/dtos/tache.dto';
 import { TacheService } from '../../services/tache.service';
 import { Statut } from '../../core/enums/statut.enum';
@@ -18,7 +18,7 @@ import { TokenServiceService } from '../../services/token-service.service';
   templateUrl: './liste-tache.component.html',
   styleUrls: ['./liste-tache.component.scss']
 })
-export class ListeTacheComponent implements OnInit{
+export class ListeTacheComponent {
 
   @Input() personneId: string | null = null;
 
@@ -60,7 +60,7 @@ export class ListeTacheComponent implements OnInit{
   pageActuelle = 1;
   parPage = 5;
 
-  private isBrowser: boolean;
+  //private isBrowser: boolean;
 
   today = new Date();
   nomUtilisateur = '';
@@ -71,9 +71,38 @@ export class ListeTacheComponent implements OnInit{
     private tacheService: TacheService,
     private personneService: PersonneService,
     private tokenService: TokenServiceService,
-  ){ this.isBrowser = isPlatformBrowser(platformId);}
+  ){ 
+    afterNextRender(() => {
+      this.initialiser();
+    });
+  }
 
-  ngOnInit(): void {
+  private initialiser(): void{
+    const user = this.tokenService.getUser();
+    this.prenoms = user?.prenoms ?? '';
+    this.personneId = user?.personneId;
+
+    if (!this.personneId) {
+      this.error = 'Utilisateur non connecté';
+      this.loading = false;
+      return;
+    }
+
+    this.nomUtilisateur = this.tokenService.getPrenomNom();
+
+    if (!this.nomUtilisateur) {
+      this.personneService.personneConnecter().subscribe({
+        next: (p) => this.nomUtilisateur = `${p.prenoms ?? ''} ${p.nom ?? ''}`.trim(),
+        error: () => this.nomUtilisateur = ''
+      });
+    }
+
+    this.listerTaches();
+    this.chargerUtilisateurs();
+  }
+    
+
+  /*ngOnInit(): void {
     if (!this.isBrowser) return;
     const user = this.tokenService.getUser();
     this.prenoms = user?.prenoms ?? '';
@@ -98,7 +127,7 @@ export class ListeTacheComponent implements OnInit{
 
     this.listerTaches();
     this.chargerUtilisateurs();
-  }
+  }*/
 
   getIconStatut(statut: string): string {
     switch (statut) {
