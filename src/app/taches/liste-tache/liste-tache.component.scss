@@ -284,9 +284,10 @@ $shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
 
         &:hover { transform: scale(1.08); }
 
-        &.blue { background: $blue-light; color: $blue; }
-        &.red { background: $red-light; color: $red; }
+        
       }
+      .btn-assign { background: #2563eb; }
+      .btn-delete { background: #dc2626; }
     }
 
     .empty {
