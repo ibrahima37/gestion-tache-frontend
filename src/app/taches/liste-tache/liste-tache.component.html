@@ -1,127 +1,129 @@
-<div class="topbar">
-  <div>
-    <h2>Bonjour, {{ nomUtilisateur }} <i class="bi bi-hand-thumbs-up"></i></h2>
-    <p>Voici un aperçu de ton tableau de board de Gestion Administrative des tâches.</p>
-  </div>
-  <div class="topbar-actions">
-    <div class="search-pill">
-      <i class="bi bi-search"></i>
-      <input type="text" [(ngModel)]="recherche" (ngModelChange)="pageActuelle = 1" placeholder="Rechercher une tâche...">
+<div class="taches-page">
+  <div class="topbar">
+    <div>
+      <h2>Bonjour, {{ nomUtilisateur }} <i class="bi bi-hand-thumbs-up"></i></h2>
+      <p>Voici un aperçu de ton tableau de board de Gestion Administrative des tâches.</p>
     </div>
-    <button class="btn-date"><i class="bi bi-calendar-event"></i> {{ today | date:'EEEE d MMMM yyyy' }}</button>
-  </div>
-</div>
-
-<div class="stats-grid">
-  <div class="stat-card" [class.active]="statutSelectionne === null" (click)="choisirStatut(null)">
-    <div class="stat-top">
-      <span class="icon-circle teal"><i class="bi bi-list-task"></i></span>
-      <div>
-        <span class="stat-label">Total tâches</span>
-        <strong>{{ taches.length }}</strong>
+    <div class="topbar-actions">
+      <div class="search-pill">
+        <i class="bi bi-search"></i>
+        <input type="text" [(ngModel)]="recherche" (ngModelChange)="pageActuelle = 1" placeholder="Rechercher une tâche...">
       </div>
+      <button class="btn-date"><i class="bi bi-calendar-event"></i> {{ today | date:'EEEE d MMMM yyyy' }}</button>
     </div>
-    <span class="stat-sub">{{ tachesFiltrees.length }} affichée(s)</span>
   </div>
 
-  <div class="stat-card" *ngFor="let s of statuts" (click)="choisirStatut(s)" [class.active]="statutSelectionne === s">
-    <div class="stat-top">
-      <span class="icon-circle" [ngClass]="s">
-        <i class="bi" [ngClass]="getIconStatut(s)"></i>
-      </span>
-      <div>
-        <span class="stat-label">{{ s }}</span>
-        <strong>{{ compter(s) }}</strong>
+  <div class="stats-grid">
+    <div class="stat-card" [class.active]="statutSelectionne === null" (click)="choisirStatut(null)">
+      <div class="stat-top">
+        <span class="icon-circle teal"><i class="bi bi-list-task"></i></span>
+        <div>
+          <span class="stat-label">Total tâches</span>
+          <strong>{{ taches.length }}</strong>
+        </div>
       </div>
+      <span class="stat-sub">{{ tachesFiltrees.length }} affichée(s)</span>
     </div>
-    <span class="stat-sub">Cliquer pour filtrer</span>
-  </div>
-</div>
 
-<div class="table-card">
-  <div class="table-header">
-    <h4><i class="bi bi-kanban"></i> Liste des tâches <span class="badge-count">{{ tachesFiltrees.length }}</span></h4>
-    <a class="voir-tous" (click)="resetFiltres()">Réinitialiser <i class="bi bi-arrow-right"></i></a>
-  </div>
-
-  <div class="filtres">
-    <select [(ngModel)]="filtreType" (ngModelChange)="pageActuelle = 1">
-      <option value="">Tous les types</option>
-      <option *ngFor="let t of typeTaches" [value]="t">{{ t }}</option>
-    </select>
-    <select [(ngModel)]="filtrePriorite" (ngModelChange)="pageActuelle = 1">
-      <option value="">Toutes les priorités</option>
-      <option *ngFor="let p of priorites" [value]="p">{{ p }}</option>
-    </select>
-    <select [(ngModel)]="filtreStatut" (ngModelChange)="pageActuelle = 1">
-      <option value="">Tous les statuts</option>
-      <option *ngFor="let s of statuts" [value]="s">{{ s }}</option>
-    </select>
+    <div class="stat-card" *ngFor="let s of statuts" (click)="choisirStatut(s)" [class.active]="statutSelectionne === s">
+      <div class="stat-top">
+        <span class="icon-circle" [ngClass]="s">
+          <i class="bi" [ngClass]="getIconStatut(s)"></i>
+        </span>
+        <div>
+          <span class="stat-label">{{ s }}</span>
+          <strong>{{ compter(s) }}</strong>
+        </div>
+      </div>
+      <span class="stat-sub">Cliquer pour filtrer</span>
+    </div>
   </div>
 
-  <!-- TABLEAU -->
-  <div class="table-container">
-    <table>
-      <thead>
-        <tr>
-          <th>Titre</th>
-          <th>Description</th>
-          <th>Utilisateur</th>
-          <th>Type</th>
-          <th>Statut</th>
-          <th>Priorité</th>
-          <th>Date Début</th>
-          <th>Date Fin</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let t of tachesPaginees">
-          <td><strong>{{ t.titre }}</strong></td>
-          <td>{{ t.description }}</td>
-          <td>{{ getNomUtilisateur(t) }}</td>
-          <td><span class="badge type">{{ t.typeTache }}</span></td>
-          <td>
-            <span class="badge" [ngClass]="t.statut">
-              {{ t.statut }}
-            </span>
-          </td>
-          <td>
-            <span class="badge" [ngClass]="t.priorite">
-              {{ t.priorite }}
-            </span>
-          </td>
-          <td>{{ t.dateDebut | date:'dd/MM/yyyy HH:mm' }}</td>
-          <td>{{ t.dateFin | date:'dd/MM/yyyy HH:mm' }}</td>
-          <td>
-            <div class="actions-content" (click)="$event.stopPropagation()">
-              <button class="btn btn-primary"
-                title="Ré-attribuer la tâche"
-                [disabled]="!peutReattribuer(t)"
-                (click)="ouvrirReattribution(t)">
-                <i class="bi bi-person-check"></i>
-              </button>
-              <button class="btn-assign" 
-                title="Attribuer"
-                [disabled]="t.typeTache === typeTache.ATTRIBUEE"
-                (click)="ouvrirModalAttribution(t)">
-                <i class="bi bi-person-plus"></i>
-              </button>
-              <button class="btn-delete"
-                [title]="peutSupprimer(t) ? 'Supprimer' : 'Une tâche attribuée ne peut pas être supprimée'"
-                [disabled]="!peutSupprimer(t)"
-                (click)="demanderSuppression(t)">
-                <i class="bi bi-trash"></i>
-              </button>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="table-card">
+    <div class="table-header">
+      <h4><i class="bi bi-kanban"></i> Liste des tâches <span class="badge-count">{{ tachesFiltrees.length }}</span></h4>
+      <a class="voir-tous" (click)="resetFiltres()">Réinitialiser <i class="bi bi-arrow-right"></i></a>
+    </div>
 
-    <p *ngIf="tachesFiltrees.length === 0" class="empty">
-      Aucune tâche trouvée avec ces filtres.
-    </p>
+    <div class="filtres">
+      <select [(ngModel)]="filtreType" (ngModelChange)="pageActuelle = 1">
+        <option value="">Tous les types</option>
+        <option *ngFor="let t of typeTaches" [value]="t">{{ t }}</option>
+      </select>
+      <select [(ngModel)]="filtrePriorite" (ngModelChange)="pageActuelle = 1">
+        <option value="">Toutes les priorités</option>
+        <option *ngFor="let p of priorites" [value]="p">{{ p }}</option>
+      </select>
+      <select [(ngModel)]="filtreStatut" (ngModelChange)="pageActuelle = 1">
+        <option value="">Tous les statuts</option>
+        <option *ngFor="let s of statuts" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+
+    <!-- TABLEAU -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Titre</th>
+            <th>Description</th>
+            <th>Utilisateur</th>
+            <th>Type</th>
+            <th>Statut</th>
+            <th>Priorité</th>
+            <th>Date Début</th>
+            <th>Date Fin</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of tachesPaginees">
+            <td><strong>{{ t.titre }}</strong></td>
+            <td>{{ t.description }}</td>
+            <td>{{ getNomUtilisateur(t) }}</td>
+            <td><span class="badge type">{{ t.typeTache }}</span></td>
+            <td>
+              <span class="badge" [ngClass]="t.statut">
+                {{ t.statut }}
+              </span>
+            </td>
+            <td>
+              <span class="badge" [ngClass]="t.priorite">
+                {{ t.priorite }}
+              </span>
+            </td>
+            <td>{{ t.dateDebut | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ t.dateFin | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <div class="actions-content" (click)="$event.stopPropagation()">
+                <button class="btn btn-primary"
+                  title="Ré-attribuer la tâche"
+                  [disabled]="!peutReattribuer(t)"
+                  (click)="ouvrirReattribution(t)">
+                  <i class="bi bi-person-check"></i>
+                </button>
+                <button class="btn-assign" 
+                  title="Attribuer"
+                  [disabled]="t.typeTache === typeTache.ATTRIBUEE"
+                  (click)="ouvrirModalAttribution(t)">
+                  <i class="bi bi-person-plus"></i>
+                </button>
+                <button class="btn-delete"
+                  [title]="peutSupprimer(t) ? 'Supprimer' : 'Une tâche attribuée ne peut pas être supprimée'"
+                  [disabled]="!peutSupprimer(t)"
+                  (click)="demanderSuppression(t)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="tachesFiltrees.length === 0" class="empty">
+        Aucune tâche trouvée avec ces filtres.
+      </p>
+    </div>
 
     <div *ngIf="totalPages > 1" class="pagination">
       <button (click)="changerPage(pageActuelle - 1)" [disabled]="pageActuelle === 1" class="btn-page">
@@ -144,9 +146,8 @@
       </span>
     </div>
   </div>
-</div>
 
-<div class="charts-grid">
+  <div class="charts-grid">
 
     <!-- GAUCHE : ÉVOLUTION -->
     <div class="chart-card">
@@ -244,6 +245,7 @@
       </div>
     </div>
   </div>
+</div>
 
 <!-- MODALE ATTRIBUTION -->
 <div class="modal-overlay" *ngIf="tacheAAttribuer" (click)="fermerModalAttribution()">
