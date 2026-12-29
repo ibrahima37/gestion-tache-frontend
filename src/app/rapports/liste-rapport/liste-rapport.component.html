@@ -2,17 +2,37 @@
   <div class="card shadow-sm">
     <div class="card-header">
       <h4>Liste des rapports</h4>
-      <p class="text-muted mb-0">{{ rapports.length }} rapport(s) trouvé(s)</p>
+      <p class="text-muted mb-0">{{ rapportsFiltres.length }} rapport(s) trouvé(s)</p>
+    </div>
+
+        <!-- FILTRES -->
+    <div class="filtres">
+      <div class="search-pill">
+        <i class="bi bi-search"></i>
+        <input type="text"
+               [(ngModel)]="filtreUtilisateur"
+               (input)="filtrer()"
+               placeholder="Rechercher par utilisateur...">
+      </div>
+
+      <select class="filtre-statut" [(ngModel)]="filtreStatut" (change)="filtrer()">
+        <option value="">Tous les statuts</option>
+        <option *ngFor="let s of statuts" [value]="s">{{ s }}</option>
+      </select>
+
+      <button class="btn-reset" (click)="resetFiltres()">
+        <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser
+      </button>
     </div>
 
     <div class="card-body p-0">
       <!-- ✅ Message si vide -->
-      <div *ngIf="rapports.length === 0" class="p-4 text-center text-muted">
-        Aucun rapport pour le moment.
+      <div *ngIf="rapportsFiltres.length === 0" class="p-4 text-center text-muted">
+        Aucun rapport trouvé avec ces filtres pour le moment.
       </div>
 
       <!-- ✅ TABLEAU -->
-      <div *ngIf="rapports.length > 0" class="table-responsive">
+      <div *ngIf="rapportsFiltres.length > 0" class="table-responsive">
         <table class="table table-hover mb-0">
           <thead>
             <tr>
@@ -112,6 +132,27 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+            <div *ngIf="totalPages > 1" class="pagination">
+        <button (click)="changerPage(pageActuelle - 1)" [disabled]="pageActuelle === 1" class="btn-page">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <button *ngFor="let p of pages"
+          (click)="changerPage(p)"
+          [class.active]="p === pageActuelle"
+          class="btn-page">
+          {{ p }}
+        </button>
+
+        <button (click)="changerPage(pageActuelle + 1)" [disabled]="pageActuelle === totalPages" class="btn-page">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+
+        <span class="info-page">
+          Page {{ pageActuelle }} / {{ totalPages }} - {{ rapportsFiltres.length }} rapport(s)
+        </span>
       </div>
 
       <!-- MODAL AGRANDIR SIGNATURE -->

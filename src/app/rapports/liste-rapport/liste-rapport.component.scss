@@ -62,6 +62,111 @@
   }
 }
 
+.filtres {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 16px 16px 0;
+
+  .search-pill {
+    flex: 1;
+    min-width: 240px;
+    background: #fff;
+    border: 1px solid #e1e8ec;
+    border-radius: 50px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+
+    &:focus-within { border-color: #0e7c7b; }
+    i { color: #6b7a8a; }
+
+    input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      font-family: inherit;
+      color: #0f3555;
+      background: transparent;
+    }
+  }
+
+  .filtre-statut {
+    border: 1px solid #e1e8ec;
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #fff;
+    color: #0f3555;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+
+    &:focus { border-color: #0e7c7b; }
+  }
+
+  .btn-reset {
+    border: 1px solid #e1e8ec;
+    border-radius: 10px;
+    padding: 10px 16px;
+    background: #fff;
+    color: #0f3555;
+    font-weight: 700;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    &:hover {
+      background: #0e7c7b;
+      border-color: #0e7c7b;
+      color: #fff;
+    }
+  }
+}
+
+.pagination {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 16px;
+
+  .btn-page {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 10px;
+    border: 1px solid #e1e8ec;
+    background: #fff;
+    color: #0f3555;
+    font-weight: 600;
+    cursor: pointer;
+
+    &.active {
+      background: #0e7c7b;
+      color: #fff;
+      border-color: #0e7c7b;
+    }
+
+    &:disabled { opacity: 0.4; cursor: not-allowed; }
+  }
+
+  .info-page {
+    margin-left: 10px;
+    font-size: 13px;
+    color: #6b7a8a;
+  }
+}
+
 .btn-gradient {
   border: none;
   cursor: pointer;
