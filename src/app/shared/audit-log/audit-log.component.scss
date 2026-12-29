@@ -1,0 +1,265 @@
+// ===== VARIABLES - mêmes que la page tâches =====
+$bg-page: #eef4f7;
+$bg-card: #ffffff;
+$bg-soft: #f1f5f7;
+$border: #e1e8ec;
+$text-dark: #0f3555;
+$text-muted: #6b7a8a;
+$text-th: #8a9ba8;
+
+$teal: #0e7c7b;
+$teal-light: #e8f4f4;
+$orange: #f2a007;
+$orange-light: #fff3cd;
+$blue: #2e86de;
+$blue-light: #e7f1ff;
+$red: #e74c3c;
+$red-light: #fdecea;
+$green: #155724;
+$green-light: #d4edda;
+$purple: #8e44ad;
+$purple-light: #f1e5fa;
+
+$radius: 16px;
+$radius-sm: 10px;
+$shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+
+@mixin card {
+  background: $bg-card;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  border: none;
+}
+
+@mixin badge-pill($bg, $color) {
+  background: $bg !important;
+  color: $color !important;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+// ===== PAGE =====
+:host {
+  display: block;
+  background: $bg-page;
+  min-height: 100vh;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.container-fluid {
+  padding: 20px;
+  margin-top: 0 !important;
+
+  // ===== HEADER =====
+  h3 {
+    font-weight: 800;
+    color: $text-dark;
+    font-size: 26px;
+    margin: 0;
+
+    i { color: $teal; }
+  }
+
+  .badge.bg-success {
+    @include badge-pill($green-light, $green);
+    font-size: 14px !important;
+    padding: 8px 16px;
+  }
+
+  // ===== CARTE FILTRES =====
+  .card {
+    @include card;
+
+    .card-body { padding: 16px; }
+  }
+
+  .input-group-text {
+    background: $bg-soft;
+    border: 1px solid $border;
+    border-right: none;
+    border-radius: $radius-sm 0 0 $radius-sm;
+    color: $text-muted;
+  }
+
+  .form-control, .form-select {
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    padding: 10px 12px;
+    color: $text-dark;
+    font-size: 14px;
+    font-family: inherit;
+
+    &:focus {
+      border-color: $teal;
+      box-shadow: 0 0 0 3px rgba(14, 124, 123, 0.12);
+    }
+  }
+
+  .input-group .form-control {
+    border-radius: 0 $radius-sm $radius-sm 0;
+  }
+
+  .btn-outline-secondary {
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    padding: 10px 12px;
+    background: $bg-card;
+    color: $text-dark;
+    font-weight: 700;
+    font-size: 14px;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover {
+      background: $teal;
+      border-color: $teal;
+      color: #fff;
+    }
+  }
+
+  // ===== CHARGEMENT / VIDE =====
+  .spinner-border {
+    color: $teal;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .text-center p {
+    color: $text-muted;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  .alert-info {
+    @include card;
+    color: $text-muted;
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+  }
+
+  // ===== TABLEAU =====
+  .table-responsive {
+    @include card;
+    padding: 20px;
+    overflow-x: auto;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+
+    thead.table-dark th {
+      background: $bg-card;
+      color: $text-th;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      text-align: left;
+      padding: 12px 10px;
+      border: none;
+      border-bottom: 1px solid #eef2f4;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 14px 10px;
+      border: none;
+      border-bottom: 1px solid $bg-soft;
+      font-size: 14px;
+      color: $text-dark;
+      background: transparent;
+      vertical-align: middle;
+
+      strong { color: $text-dark; }
+      small { color: $text-muted; }
+    }
+
+    tbody tr {
+      transition: background 0.15s;
+
+      &:hover td { background: #f8fafb; }
+      &:last-child td { border-bottom: none; }
+    }
+
+    // Annule les rayures Bootstrap
+    &.table-striped tbody tr:nth-of-type(odd) td {
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  // ===== BADGES =====
+  .badge {
+    @include badge-pill($bg-soft, $text-muted);
+
+    &.bg-primary { @include badge-pill($blue-light, #1c6dd9); }
+    &.bg-success { @include badge-pill($green-light, $green); }
+    &.bg-danger { @include badge-pill($red-light, #c0392b); }
+    &.bg-warning { @include badge-pill($orange-light, #664d03); }
+    &.bg-info { @include badge-pill($teal-light, $teal); }
+    &.bg-secondary { @include badge-pill($bg-soft, $text-muted); }
+    &.bg-dark { @include badge-pill($purple-light, #7d3c98); }
+    &.bg-light { @include badge-pill($bg-soft, $text-dark); }
+  }
+
+  .text-success {
+    color: $teal !important;
+    font-size: 13px;
+
+    .bi-circle-fill { font-size: 8px; vertical-align: middle; }
+  }
+
+  .text-muted { color: $text-muted !important; }
+
+  // ===== PAGINATION =====
+  .pagination {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+
+    .btn-page {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: $radius-sm;
+      border: 1px solid $border;
+      background: $bg-card;
+      color: $text-dark;
+      font-weight: 600;
+      cursor: pointer;
+
+      &.active {
+        background: $teal;
+        color: #fff;
+        border-color: $teal;
+      }
+
+      &:disabled { opacity: 0.4; cursor: not-allowed; }
+    }
+
+    .info-page {
+      margin-left: 10px;
+      font-size: 13px;
+      color: $text-muted;
+    }
+  }
+}
+
+// ===== RESPONSIVE =====
+@media (max-width: 768px) {
+  .container-fluid {
+    padding: 12px;
+
+    .d-flex {
+      flex-direction: column;
+      align-items: flex-start !important;
+      gap: 12px;
+    }
+  }
+}

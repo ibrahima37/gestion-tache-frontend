@@ -26,6 +26,15 @@ export class ListePersonneComponent implements OnInit{
   successMessage: string | null = null;
   errorMessage: string | null = null;
 
+  users: PersonneDto[] = [];
+  userFiltres: PersonneDto[] = [];
+
+  filtreUtilisateur = '';
+  filtreDate = '';
+
+  pageActuelle = 1;
+  parPage = 5;
+
   private isBrowser: boolean;
 
   constructor(
@@ -50,7 +59,6 @@ export class ListePersonneComponent implements OnInit{
   voirPersonne(personne: PersonneDto) {
     this.personneSelectionnee = personne;
     this.selectedPersonneId = personne.id;
-    // ici tu ouvres ta modale détail
   }
 
   selectedPersonne(id: string | undefined) {
@@ -82,4 +90,68 @@ export class ListePersonneComponent implements OnInit{
     this.personneAsupprimer = personne;
     this.showConfirm = true;
   }
+
+  filtrer(): void {
+    const recherche = this.filtreUtilisateur?.trim().toLowerCase() ?? '';
+
+    this.userFiltres = this.users.filter(p => {
+      const matchUser = !recherche ||
+        p.email?.toLowerCase().includes(recherche) ||
+        p.nom?.toLowerCase().includes(recherche) ||
+        p.prenoms?.toLowerCase().includes(recherche) ||
+        `${p.prenoms ?? ''} ${p.nom ?? ''}`.toLowerCase().includes(recherche);
+
+      const matchDate = !this.filtreDate ||
+        this.formatDate(p.dateCreation) === this.filtreDate;
+
+      return matchUser && matchDate;
+    });
+
+    this.pageActuelle = 1;
+  }
+
+  private formatDate(date: Date | string | null | undefined): string {
+    if (!date) return '';
+    const d = new Date(date);
+    if (isNaN(d.getTime())) return '';
+
+    const annee = d.getFullYear();
+    const mois = String(d.getMonth() + 1).padStart(2, '0');
+    const jour = String(d.getDate()).padStart(2, '0');
+    return `${annee}-${mois}-${jour}`;
+  }
+
+  resetFiltres(): void {
+    this.filtreUtilisateur = '';
+    this.filtreDate = '';
+    this.filtrer();
+  }
+
+  get userFiltrees(): PersonneDto[] {
+      return this.users.filter(t => {
+        // 5. Filtre priorité = ton "Etat" ?
+        if (this.filtreUtilisateur) return false;
+        // 6. Recherche texte
+        if (this.filtreDate) return false;
+        return true;
+      });
+    }
+  
+    get totalPages(): number {
+      return Math.ceil(this.userFiltrees.length / this.parPage);
+    }
+    
+    get tachesPaginees(): PersonneDto[] {
+      const debut = (this.pageActuelle - 1) * this.parPage;
+      return this.userFiltrees.slice(debut, debut + this.parPage);
+    }
+  
+    get pages(): number[] {
+      return Array.from({ length: this.totalPages }, (_, i) => i + 1);
+    }
+  
+    changerPage(page: number) {
+      if (page < 1 || page > this.totalPages) return;
+      this.pageActuelle = page;
+    }
 }

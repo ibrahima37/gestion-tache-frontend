@@ -29,6 +29,36 @@
   &.list-card {
     max-width: 1200px;
   }
+
+  .pagination {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: 16px;
+
+    .btn-page {
+      width: 34px;
+      height: 34px;
+      border-radius: $radius-sm;
+      border: 1px solid $border;
+      background: $bg-card;
+      cursor: pointer;
+
+      &.active {
+        background: $teal;
+        color: #fff;
+        border-color: $teal;
+      }
+
+      &:disabled { opacity: 0.4; cursor: not-allowed; }
+    }
+
+    .info-page {
+      margin-left: 10px;
+      font-size: 13px;
+      color: $text-muted;
+    }
+  }
 }
 
 // On cache l'avatar sombre, il ne va pas avec le thème clair
