@@ -53,6 +53,7 @@ export class AuditLogComponent implements OnInit{
       const matchDate = !this.filtreDate || l.dateAction?.startsWith(this.filtreDate);
       return matchUser && matchAction && matchDate;
     });
+    this.pageActuelle = 1;
   }
 
   resetFiltres(): void {
@@ -97,7 +98,7 @@ export class AuditLogComponent implements OnInit{
     return log.action === 'CONNEXION' && !this.estDeconnecte(log);
   }
 
-  //ajout
+  /*ajout
   get logFiltrees(): AuditLog[] {
     return this.logs.filter(t => {
       if (this.filtreAction) return false;
@@ -107,15 +108,15 @@ export class AuditLogComponent implements OnInit{
       if (this.filtreDate) return false;
       return true;
     });
-  }
+  }*/
 
   get totalPages(): number {
-    return Math.ceil(this.logFiltrees.length / this.parPage);
+    return Math.ceil(this.logsFiltres.length / this.parPage);
   }
   
-  get tachesPaginees(): AuditLog[] {
+  get logsPaginees(): AuditLog[] {
     const debut = (this.pageActuelle - 1) * this.parPage;
-    return this.logFiltrees.slice(debut, debut + this.parPage);
+    return this.logsFiltres.slice(debut, debut + this.parPage);
   }
 
   get pages(): number[] {

@@ -10,6 +10,26 @@
     <div *ngIf="successMessage" class="alert success">{{ successMessage }}</div>
     <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
 
+     <!-- FILTRES -->
+    <div class="filtres">
+      <div class="search-pill">
+        <i class="bi bi-search"></i>
+        <input type="text"
+               [(ngModel)]="filtreUtilisateur"
+               (input)="filtrer()"
+               placeholder="Rechercher par nom, prénom ou email...">
+      </div>
+
+      <input type="date"
+             class="filtre-date"
+             [(ngModel)]="filtreDate"
+             (change)="filtrer()">
+
+      <button class="btn-reset" (click)="resetFiltres()">
+        <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser
+      </button>
+    </div>
+
     <!-- TON TABLEAU, INCHANGÉ, JUSTE DEDANS -->
     <div class="table-wrap">
       <table>
@@ -27,7 +47,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let personne of personnes"
+          <tr *ngFor="let personne of personnesPaginees"
               (click)="selectedPersonne(personne.id)"
               [class.selected]="personne.id === selectedPersonneId"
               class="personne-row">
@@ -65,7 +85,7 @@
             </td>
           </tr>
 
-          <tr *ngIf="personnes.length === 0">
+          <tr *ngIf="userFiltres.length === 0">
             <td colspan="9" class="empty">
               <i class="bi bi-inbox"></i>
               <p>Aucune personne trouvée</p>
@@ -93,7 +113,7 @@
       </button>
 
       <span class="info-page">
-        Page {{ pageActuelle }} / {{ totalPages }} - {{ userFiltrees.length }} tâche(s)
+        Page {{ pageActuelle }} / {{ totalPages }} - {{ userFiltres.length }} personne(s)
       </span>
     </div>
   </div>

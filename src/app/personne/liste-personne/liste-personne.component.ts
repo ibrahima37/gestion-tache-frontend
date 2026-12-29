@@ -1,17 +1,18 @@
-import { Component, OnInit, Output, EventEmitter, PLATFORM_ID, Inject } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, PLATFORM_ID, Inject, afterNextRender } from '@angular/core';
 import { PersonneDto } from '../../core/dtos/personne.dto';
 import { PersonneService } from '../../services/personne.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-liste-personne',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './liste-personne.component.html',
   styleUrl: './liste-personne.component.scss'
 })
-export class ListePersonneComponent implements OnInit{
+export class ListePersonneComponent{
 
   showConfirm = false;
   personneAsupprimer: PersonneDto | null = null;
@@ -21,13 +22,11 @@ export class ListePersonneComponent implements OnInit{
   personneSelectionnee: PersonneDto | null = null;
 
   personnes: PersonneDto[] = [];
+  userFiltres: PersonneDto[] = [];
   @Output() personneSelected = new EventEmitter<string>();
 
   successMessage: string | null = null;
   errorMessage: string | null = null;
-
-  users: PersonneDto[] = [];
-  userFiltres: PersonneDto[] = [];
 
   filtreUtilisateur = '';
   filtreDate = '';
@@ -35,16 +34,11 @@ export class ListePersonneComponent implements OnInit{
   pageActuelle = 1;
   parPage = 5;
 
-  private isBrowser: boolean;
-
   constructor(
-    @Inject(PLATFORM_ID) platformId: Object,
-    private personneService: PersonneService
-  ) {this.isBrowser = isPlatformBrowser(platformId);}
-
-  ngOnInit(): void {
-    if (!this.isBrowser) return;
-    this.listerPersonnes();
+    private personneService: PersonneService) {
+      afterNextRender(() => {
+        this.listerPersonnes();
+    });
   }
 
   listerPersonnes() {
@@ -94,7 +88,7 @@ export class ListePersonneComponent implements OnInit{
   filtrer(): void {
     const recherche = this.filtreUtilisateur?.trim().toLowerCase() ?? '';
 
-    this.userFiltres = this.users.filter(p => {
+    this.userFiltres = this.personnes.filter(p => {
       const matchUser = !recherche ||
         p.email?.toLowerCase().includes(recherche) ||
         p.nom?.toLowerCase().includes(recherche) ||
@@ -126,32 +120,22 @@ export class ListePersonneComponent implements OnInit{
     this.filtreDate = '';
     this.filtrer();
   }
-
-  get userFiltrees(): PersonneDto[] {
-      return this.users.filter(t => {
-        // 5. Filtre priorité = ton "Etat" ?
-        if (this.filtreUtilisateur) return false;
-        // 6. Recherche texte
-        if (this.filtreDate) return false;
-        return true;
-      });
-    }
   
-    get totalPages(): number {
-      return Math.ceil(this.userFiltrees.length / this.parPage);
-    }
+  get totalPages(): number {
+    return Math.ceil(this.userFiltres.length / this.parPage);
+  }
     
-    get tachesPaginees(): PersonneDto[] {
-      const debut = (this.pageActuelle - 1) * this.parPage;
-      return this.userFiltrees.slice(debut, debut + this.parPage);
-    }
+  get personnesPaginees(): PersonneDto[] {
+    const debut = (this.pageActuelle - 1) * this.parPage;
+    return this.userFiltres.slice(debut, debut + this.parPage);
+  }
   
-    get pages(): number[] {
-      return Array.from({ length: this.totalPages }, (_, i) => i + 1);
-    }
+  get pages(): number[] {
+    return Array.from({ length: this.totalPages }, (_, i) => i + 1);
+  }
   
-    changerPage(page: number) {
-      if (page < 1 || page > this.totalPages) return;
-      this.pageActuelle = page;
-    }
+  changerPage(page: number) {
+    if (page < 1 || page > this.totalPages) return;
+    this.pageActuelle = page;
+  }
 }

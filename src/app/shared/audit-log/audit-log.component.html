@@ -54,7 +54,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let log of logsFiltres">
+        <tr *ngFor="let log of logsPaginees">
           <td>
             <strong>{{ log.nomComplet }}</strong><br>
             <small class="text-muted">{{ log.email }}</small>
@@ -124,7 +124,7 @@
     </button>
 
     <span class="info-page">
-      Page {{ pageActuelle }} / {{ totalPages }} - {{ logFiltrees.length }} log(s)
+      Page {{ pageActuelle }} / {{ totalPages }} - {{ logsFiltres.length }} log(s)
     </span>
   </div>
 </div>
