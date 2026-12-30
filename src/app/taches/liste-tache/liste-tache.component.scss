@@ -260,11 +260,16 @@ $shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
       font-weight: 700;
 
       &.type { @include badge-pill($teal-light, $teal); }
-      &.EN_COURS { @include badge-pill($orange-light, #9a6b00); }
+      &.EN_COURS { @include badge-pill($orange-light, $blue); }
       &.TERMINEE { @include badge-pill($green-light, $green); }
-      &.HAUTE { @include badge-pill($red-light, #842029); }
-      &.MOYENNE { @include badge-pill($orange-light, #664d03); }
-      &.BASSE { @include badge-pill(#d1e7dd, #0f5132); }
+      &.EN_REVISION { @include badge-pill($orange-light, $green-light); }
+      &.EN_ATTENTE { @include badge-pill($green-light, $orange); }
+      &.REJETEE { @include badge-pill($green-light, $red); }
+
+      &.HAUTE { @include badge-pill($red-light, $red-light); }
+      &.MOYENNE { @include badge-pill($orange-light, $yellow); }
+      &.BASSE { @include badge-pill($orange-light, $blue-light); }
+      &.URGENTE { @include badge-pill($blue-light, $red); }
     }
 
     .actions-content {
