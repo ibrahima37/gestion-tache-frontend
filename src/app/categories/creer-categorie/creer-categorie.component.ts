@@ -15,6 +15,10 @@ export class CreerCategorieComponent implements OnInit{
 
   form!:FormGroup;
 
+  showSuccess = false;
+  messageSuccess = '';
+  private timerPopup: any;
+
   constructor(private fb: FormBuilder, private categorieService: CategorieService) {}
 
   ngOnInit(): void {
@@ -30,13 +34,23 @@ export class CreerCategorieComponent implements OnInit{
       this.categorieService.creerCategorie(nouvelleCategorie).subscribe({
         next: (res) => {
           console.log('Catégorie créée', res);
-          this.form.reset(); // Réinitialiser le formulaire après la création
+          this.messageSuccess = `La catégorie "${res.nomCategorie}" a bien été créée.`;
+          this.showSuccess = true;
+          this.form.reset(); 
+
+          clearTimeout(this.timerPopup);
+          this.timerPopup = setTimeout(() => this.fermerPopup(), 3000);
         },
         error: (err) => console.error('Erreur création', err)
       });
     } else {
-      console.log('Formulaire invalide');
+      this.form.markAllAsTouched();
     }
+  }
+
+  fermerPopup(): void {
+    this.showSuccess = false;
+    clearTimeout(this.timerPopup);
   }
 
 }

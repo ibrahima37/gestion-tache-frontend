@@ -35,5 +35,16 @@
 
     </form>
 
+    <!-- POPUP SUCCÈS -->
+    <div *ngIf="showSuccess" class="modal-backdrop-custom" (click)="fermerPopup()">
+      <div class="modal-success" (click)="$event.stopPropagation()">
+        <div class="success-icon">
+          <i class="bi bi-check-lg"></i>
+        </div>
+        <h5>Catégorie créée</h5>
+        <p>{{ messageSuccess }}</p>
+        <button class="btn-gradient" (click)="fermerPopup()">OK</button>
+      </div>
+    </div>
   </div>
 </div>

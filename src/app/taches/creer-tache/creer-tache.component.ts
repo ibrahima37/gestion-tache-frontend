@@ -24,6 +24,10 @@ export class CreerTacheComponent implements OnInit{
   typeTaches = Object.values(TypeTache);
   statuts = Object.values(Statut);
 
+  showSuccess = false;
+  messageSuccess = '';
+  private timerPopup: any;
+
   constructor(
     private fb: FormBuilder, 
     private tacheServie: TacheService,
@@ -56,13 +60,22 @@ export class CreerTacheComponent implements OnInit{
 
       this.tacheServie.creerTache(nouvelleTache).subscribe({
         next: (res) => {
+          this.messageSuccess = `La tâche "${res.titre}" a bien été créée.`;
+          this.showSuccess = true;
           this.form.reset({ priorite: 'MOYENNE', typeTache: 'ACTIVITE_DECLAREE', statut: 'EN_ATTENTE' });
+
+          clearTimeout(this.timerPopup);
+          this.timerPopup = setTimeout(() => this.fermerPopup(), 3000);
         },
         error: (err) => console.error('Erreur création', err)
       });
     } else {
       this.form.markAllAsTouched();
-      console.log('Formulaire invalide');
     }
+  }
+
+  fermerPopup(): void {
+    this.showSuccess = false;
+    clearTimeout(this.timerPopup);
   }
 }
