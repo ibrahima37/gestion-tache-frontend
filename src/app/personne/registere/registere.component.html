@@ -52,16 +52,42 @@
         <span class="icon eye" (click)="togglePassword()">
           <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
         </span>
-      </div>
-      <small class="error-text" *ngIf="registerForm.get('motDePasse')?.invalid && registerForm.get('motDePasse')?.touched">
-        <span *ngIf="registerForm.get('motDePasse')?.errors?.['required']">Le mot de passe est obligatoire</span>
-        <span *ngIf="registerForm.get('motDePasse')?.errors?.['pattern']">Min. 8 caractères, majuscule, minuscule et chiffre requis</span>
-      </small>
+        </div>
+              <div class="password-rules" *ngIf="motDePasse">
+          <div class="strength-bar">
+            <div class="strength-fill"
+                [style.width.%]="scoreMotDePasse * 20"
+                [ngClass]="forceMotDePasse.toLowerCase()"></div>
+          </div>
+          <small class="strength-label" [ngClass]="forceMotDePasse.toLowerCase()">
+            Mot de passe {{ forceMotDePasse.toLowerCase() }}
+            <span *ngIf="scoreMotDePasse === 5">et valide</span>
+          </small>
+
+          <ul>
+            <li *ngFor="let regle of regles" [class.valide]="regle.valide">
+              <i class="bi" [ngClass]="regle.valide ? 'bi-check-circle-fill' : 'bi-circle'"></i>
+              {{ regle.label }}
+            </li>
+          </ul>
+        </div>
 
       <button type="submit" class="btn-gradient" [disabled]="registerForm.invalid">Register</button>
       <p class="error" *ngIf="error">{{ error }}</p>
 
       <p class="switch">Already have an account? <a routerLink="/login">Login</a></p>
     </form>
+
+    <!-- POPUP SUCCÈS -->
+    <div *ngIf="showSuccess" class="modal-backdrop-custom" (click)="allerAuLogin()">
+      <div class="modal-success" (click)="$event.stopPropagation()">
+        <div class="success-icon">
+          <i class="bi bi-check-lg"></i>
+        </div>
+        <h5>Inscription réussie</h5>
+        <p>Votre compte a bien été créé. Vous allez être redirigé vers la page de connexion.</p>
+        <button class="btn-gradient" (click)="allerAuLogin()">Se connecter</button>
+      </div>
+    </div>
   </div>
 </div>

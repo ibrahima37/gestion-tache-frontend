@@ -12,3 +12,111 @@
   right: 12px;
   cursor: pointer;
 }
+
+// ===== RÈGLES MOT DE PASSE =====
+.password-rules {
+  text-align: left;
+  margin: 8px 4px 4px;
+
+  .strength-bar {
+    height: 6px;
+    background: #e1e8ec;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 6px;
+
+    .strength-fill {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.25s ease, background 0.25s ease;
+
+      &.faible { background: #e74c3c; }
+      &.moyen  { background: #f2a007; }
+      &.fort   { background: #0e7c7b; }
+    }
+  }
+
+  .strength-label {
+    font-size: 12px;
+    font-weight: 700;
+
+    &.faible { color: #c0392b; }
+    &.moyen  { color: #b97a04; }
+    &.fort   { color: #0e7c7b; }
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+
+    li {
+      font-size: 12px;
+      color: #9aa8b5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s;
+
+      i { font-size: 13px; }
+
+      &.valide {
+        color: #0e7c7b;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 53, 85, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-success {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px 28px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  animation: popIn 0.25s ease;
+
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #d4edda;
+    color: #155724;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+
+  h5 { font-weight: 800; color: #0f3555; margin-bottom: 8px; }
+  p { color: #6b7a8a; font-size: 14px; margin-bottom: 20px; }
+  .btn-gradient { min-width: 160px; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
