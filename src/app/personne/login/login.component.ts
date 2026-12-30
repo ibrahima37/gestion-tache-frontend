@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { afterNextRender, Component } from '@angular/core';
 import { PersonneService } from '../../services/personne.service';
 import { AuthResponse, LoginRequest } from '../../core/dtos/personne.dto';
 import { CommonModule } from '@angular/common';
@@ -19,17 +19,27 @@ export class LoginComponent {
   error = '';
   showPassword: boolean = false;
 
+  chargement = false;
+
   constructor(
     private authService: PersonneService, 
     private router: Router,
     private tokenService: TokenServiceService
-  ) {}
+  ) {
+    afterNextRender(() => {
+      this.authService.ping().subscribe({ error: () => {} });
+    });
+  }
 
   togglePassword() {
     this.showPassword = !this.showPassword;
   }
 
   onLogin() {
+    if (this.chargement) return;
+    this.chargement = true;
+    this.error = '';
+
     this.authService.connexion(this.loginRequest).subscribe({
       next: (res: AuthResponse) => {
         console.log('LOGIN RESPONSE', res);
@@ -52,7 +62,12 @@ export class LoginComponent {
         this.router.navigate([estAdmin ? '/taches/liste' : '/dashboard']);
         //this.router.navigate(['/dashboard'])
       },
-      error: () => this.error = 'Email ou mot de passe incorrecte'
+      error:  (err) => {
+        this.chargement = false;
+        this.error = err.status === 0
+          ? 'Le serveur démarre, réessaie dans quelques secondes.'
+          : 'Email ou mot de passe incorrect';
+      }
     });
   }
 

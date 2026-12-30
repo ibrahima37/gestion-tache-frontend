@@ -82,19 +82,7 @@ export class PersonneService {
     return this.http.put<PersonneDto>(`${this.baseUrl}/${id}/statut?statut=${statut}`, {});
   }
 
-  // can(droit: Droit): boolean {
-  //   const user = this.currentUser;
-  //   if (!user) return false;
-
-  //   // ✅ 1. SUPERADMIN = tout, toujours, même sans cocher dans Settings
-  //   if (user.profile?.nomProfil === 'SUPERADMIN') return true;
-
-  //   // ✅ 2. Sinon, on regarde ce qui est coché dans Settings pour son profil
-  //   return user.profile?.droits?.includes(droit) ?? false;
-  // }
-
-  // // ✅ Pour les boutons "Désactiver" / "Attribuer profil"
-  // peutGererPersonne(): boolean {
-  //   return this.can(Droit.DESACTIVER_PERSONNE) || this.can(Droit.ATTRIBUER_PROFIL);
-  // }
+  ping() {
+    return this.http.get(`${this.baseUrl}/ping`, { responseType: 'text' });
+  }
 }

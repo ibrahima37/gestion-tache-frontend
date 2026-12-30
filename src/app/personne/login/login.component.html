@@ -27,7 +27,13 @@
         <a routerLink="/forgot-password">Mot de passe oublié ?</a>
       </div>
 
-      <button type="submit" class="btn-gradient">Login</button>
+      <button type="submit" class="btn-gradient" [disabled]="chargement">
+        <ng-container *ngIf="!chargement">Login</ng-container>
+        <ng-container *ngIf="chargement">
+          <span class="spinner"></span> Connexion en cours...
+        </ng-container>
+      </button>
+      <p class="info" *ngIf="chargement">Le premier accès peut prendre jusqu'à une minute.</p>
       <p class="error" *ngIf="error">{{ error }}</p>
 
       <div class="separator"><span>or</span></div>
