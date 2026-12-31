@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, Output, EventEmitter } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
+import { TokenServiceService } from '../../services/token-service.service';
 
 @Component({
   selector: 'app-drawer',
@@ -21,7 +22,14 @@ export class DrawerComponent {
     rapports: false
   };
 
-  constructor(private router: Router) {} 
+  constructor(
+    private router: Router,
+    private tokenService: TokenServiceService
+  ) {}
+
+  get estAdmin(): boolean {
+    return this.tokenService.estAdmin();
+  }
 
   toggleDropdown(menu: string) {
     this.isDropdownOpen[menu] = !this.isDropdownOpen[menu];

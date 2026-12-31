@@ -13,7 +13,7 @@
     </a>
 
     <!-- Catégories -->
-    <div class="menu-group">
+    <div class="menu-group" *ngIf="estAdmin">
       <a (click)="toggleDropdown('categories')">
         <i class="bi bi-tags"></i> Catégories
         <span class="arrow">
@@ -37,8 +37,8 @@
         </span>
       </a>
       <div class="submenu" *ngIf="isDropdownOpen['taches']">
-        <a (click)="navigateTo('/taches/liste')"><i class="bi bi-list-task"></i> Liste tâches</a>
-        <a (click)="navigateTo('/taches/creer')"><i class="bi bi-plus-circle"></i> Nouvelle tâche</a>
+        <a *ngIf="estAdmin" (click)="navigateTo('/taches/liste')"><i class="bi bi-list-task"></i> Liste tâches</a>
+        <a *ngIf="estAdmin" (click)="navigateTo('/taches/creer')"><i class="bi bi-plus-circle"></i> Nouvelle tâche</a>
         <a (click)="navigateTo('/attribuer/tache')"><i class="bi bi-person-check"></i> Attribuer tâche</a>
       </div>
     </div>
@@ -53,14 +53,14 @@
         </span>
       </a>
       <div class="submenu" *ngIf="isDropdownOpen['rapports']">
-        <a (click)="navigateTo('/rapports/liste')"><i class="bi bi-list-task"></i> Liste Rapport</a>
+        <a *ngIf="estAdmin" (click)="navigateTo('/rapports/liste')"><i class="bi bi-list-task"></i> Liste Rapport</a>
         <a (click)="navigateTo('/rapports/creer')"><i class="bi bi-plus-circle"></i> Nouvelle rapport</a>
         <a (click)="navigateTo('rappots/mes-rapports')"><i class="bi bi-plus-circle"></i> Mes Rapports</a>
       </div>
     </div>
 
     <!-- Personnes -->
-    <div class="menu-group">
+    <div class="menu-group" *ngIf="estAdmin">
       <a (click)="toggleDropdown('personnes')">
         <i class="bi bi-people"></i> Personnes
         <span class="arrow">
@@ -74,7 +74,7 @@
     </div>
 
     <!-- Profiles -->
-    <div class="menu-group">
+    <div class="menu-group" *ngIf="estAdmin">
       <a (click)="toggleDropdown('profiles')">
         <i class="bi bi-people"></i> Profiles
         <span class="arrow">
@@ -90,15 +90,15 @@
       </div>
     </div>
 
-    <a (click)="navigateTo('/settings')">
+    <a *ngIf="estAdmin" (click)="navigateTo('/settings')">
       <i class="bi bi-gear"></i> Parametres
     </a>
 
-    <a (click)="navigateTo('/statistiques')">
+    <a *ngIf="estAdmin" (click)="navigateTo('/statistiques')">
       <i class="bi bi-bar-chart"></i> Statistiques
     </a>
 
-    <a (click)="navigateTo('/audit')">
+    <a *ngIf="estAdmin" (click)="navigateTo('/audit')">
       <i class="bi bi-clock-history"></i> Traçabilité
     </a>
   </nav>

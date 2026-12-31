@@ -11,6 +11,7 @@ import { CreerRapportComponent } from './rapports/creer-rapport/creer-rapport.co
 import { ListeRapportComponent } from './rapports/liste-rapport/liste-rapport.component';
 import { MesRapportsComponent } from './rapports/mes-rapports/mes-rapports.component';
 import { AuditLogComponent } from './shared/audit-log/audit-log.component';
+import { authGuard, profilGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
 
@@ -23,25 +24,26 @@ export const routes: Routes = [
     {
     path: '',
     component: DashboardComponent,
+    canActivate: [authGuard],
     children: [
       { path: 'dashboard', component: HomePageComponent },
       { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
-      { path: 'statistiques', component: StatistiqueComponent },
-      { path: 'settings', component: SettingPageComponent },
+      { path: 'statistiques', component: StatistiqueComponent, canActivate: [profilGuard(['SUPER_ADMIN', 'ADMIN'])] },
+      { path: 'settings', component: SettingPageComponent, canActivate: [profilGuard(['SUPER_ADMIN', 'ADMIN'])] },
 
       { path: 'personnes', loadChildren: () => import('./personne/personne-module').then(m => m.PersonneModule) },
-      { path: 'categories', loadChildren: () => import('./categories/categories-module').then(m => m.CategoriesModule) },
+      { path: 'categories', loadChildren: () => import('./categories/categories-module').then(m => m.CategoriesModule), canActivate: [profilGuard(['SUPER_ADMIN', 'ADMIN'])] },
       { path: 'taches', loadChildren: () => import('./taches/taches-module').then(m => m.TachesModule) },
-      { path: 'profile', loadChildren: () => import('./profiles/profile-module').then(m => m.profileModule) },
+      { path: 'profile', loadChildren: () => import('./profiles/profile-module').then(m => m.profileModule), canActivate: [profilGuard(['SUPER_ADMIN', 'ADMIN'])] },
 
       { path: 'taches/:tacheId/rapport', component: CreerRapportComponent},
       { path: 'rapports/creer', component: CreerRapportComponent},
 
-      { path: 'rapports/liste', component: ListeRapportComponent},
-      { path: 'rapports/admin', component: ListeRapportComponent},
+      { path: 'rapports/liste', component: ListeRapportComponent, canActivate: [profilGuard(['SUPER_ADMIN', 'ADMIN'])]},
+      { path: 'rapports/admin', component: ListeRapportComponent, canActivate: [profilGuard(['SUPER_ADMIN', 'ADMIN'])]},
       { path: 'rappots/mes-rapports', component: MesRapportsComponent},
 
-      { path: 'audit', component: AuditLogComponent}
+      { path: 'audit', component: AuditLogComponent, canActivate: [profilGuard(['SUPER_ADMIN', 'ADMIN'])]}
     ]
   },
 

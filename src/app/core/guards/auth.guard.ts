@@ -2,54 +2,48 @@ import { CanActivateFn, Router } from '@angular/router';
 import { inject } from '@angular/core';
 import { TokenServiceService } from '../../services/token-service.service';
 
-export const authGuard: CanActivateFn = (route, state) => {
+export const authGuard: CanActivateFn = () => {
   const tokenService = inject(TokenServiceService);
   const router = inject(Router);
 
-  const token = tokenService.getToken();
-
-  if (!token) {
-    router.navigate(['/login']);
-    return false;
-  }
-  return true;
+  return tokenService.getToken()
+    ? true
+    : router.createUrlTree(['/login']);
 };
 
 export const droitGuard = (droitRequis: string): CanActivateFn => {
-  return (route, state) => {
+  return () => {
     const tokenService = inject(TokenServiceService);
     const router = inject(Router);
 
     if (!tokenService.getToken()) {
-      router.navigate(['/login']);
-      return false;
+      return router.createUrlTree(['/login']);
     }
 
-    if (!tokenService.hasDroit(droitRequis)) {
-      // Pas le droit -> on le renvoie au dashboard
-      router.navigate(['/dashboard']);
-      return false;
-    }
-
-    return true;
+    return tokenService.hasDroit(droitRequis)
+      ? true
+      : router.createUrlTree(['/dashboard']);
   };
 };
 
 export const profilGuard = (profilsAutorises: string[]): CanActivateFn => {
-  return (route, state) => {
+  return () => {
     const tokenService = inject(TokenServiceService);
     const router = inject(Router);
 
+     if (!tokenService.getToken()) {
+      return router.createUrlTree(['/login']);
+    }
+
     const payload = tokenService.getPayload();
-    // Ton JWT a : "profils": ["SUPER_ADMIN", "ADMIN"]
-    const profilsUser: string[] = payload?.profils ?? [];
+    const profilsUser: string[] = (payload?.profils ?? []).map((p: any) =>
+      (p.nomProfil ?? p).toString().toUpperCase().replace(/[\s-]/g, '_')
+    );
 
     const autorise = profilsUser.some(p => profilsAutorises.includes(p));
 
-    if (!autorise) {
-      router.navigate(['/dashboard']);
-      return false;
-    }
-    return true;
+    return autorise
+      ? true
+      : router.createUrlTree(['/dashboard']);
   };
 };

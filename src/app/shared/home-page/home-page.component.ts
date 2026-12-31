@@ -7,7 +7,7 @@ import { MesTachesComponent } from '../../taches/mes-taches/mes-taches.component
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [ListeTacheComponent, MesTachesComponent],
+  imports: [ MesTachesComponent],
   templateUrl: './home-page.component.html',
   styleUrls: ['./home-page.component.scss']
 })
