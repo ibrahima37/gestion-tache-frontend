@@ -44,10 +44,16 @@ export class ListePersonneComponent{
   listerPersonnes() {
     this.personneService.listerPersonnes().subscribe({
       next: (data) => {
+        console.log('DATA REÇUE :', data);
+        console.log('EST UN TABLEAU ?', Array.isArray(data));
         this.personnes = data;
         this.filtrer();
+        console.log('FILTRÉES :', this.userFiltres.length);
       },
-      error: (err) => console.error('Erreur chargement personnes', err)
+      error: (err) => {
+        console.error('Erreur chargement personnes', err);
+        this.errorMessage = 'Erreur ' + err.status + ' lors du chargement';
+      }
     });
   }
 
@@ -74,7 +80,7 @@ export class ListePersonneComponent{
         if (indexFiltre !== -1) {
           this.userFiltres[indexFiltre] = personneMiseAJour;
         }
-        
+
         this.successMessage = personneMiseAJour.statut 
           ? 'Personne réactivée !' 
           : 'Personne désactivée !';
