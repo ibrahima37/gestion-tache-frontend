@@ -45,6 +45,7 @@ export class ListePersonneComponent{
     this.personneService.listerPersonnes().subscribe({
       next: (data) => {
         this.personnes = data;
+        this.filtrer();
       },
       error: (err) => console.error('Erreur chargement personnes', err)
     });
@@ -69,6 +70,11 @@ export class ListePersonneComponent{
         if (index !== -1) {
           this.personnes[index] = personneMiseAJour;
         }
+        const indexFiltre = this.userFiltres.findIndex(p => p.id === personneMiseAJour.id);
+        if (indexFiltre !== -1) {
+          this.userFiltres[indexFiltre] = personneMiseAJour;
+        }
+        
         this.successMessage = personneMiseAJour.statut 
           ? 'Personne réactivée !' 
           : 'Personne désactivée !';
