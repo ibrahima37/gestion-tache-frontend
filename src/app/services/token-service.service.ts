@@ -67,4 +67,11 @@ export class TokenServiceService {
   getPersonneId(): string | null {
     return this.getUser()?.personneId ?? null;
   }
+
+  estAdmin(): boolean {
+    const profils: string[] = (this.getPayload()?.profils ?? []).map((p: any) =>
+      (p.nomProfil ?? p).toString().toUpperCase().replace(/[\s-]/g, '_')
+    );
+    return profils.includes('SUPER_ADMIN') || profils.includes('ADMIN');
+  }
 }
