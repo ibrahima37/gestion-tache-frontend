@@ -28,7 +28,7 @@
     </div>
 
     <!-- Tâches -->
-    <div class="menu-group">
+    <div class="menu-group" *ngIf="estAdmin">
       <a (click)="toggleDropdown('taches')">
         <i class="bi bi-list-task"></i> Tâches
         <span class="arrow">
@@ -37,8 +37,8 @@
         </span>
       </a>
       <div class="submenu" *ngIf="isDropdownOpen['taches']">
-        <a *ngIf="estAdmin" (click)="navigateTo('/taches/liste')"><i class="bi bi-list-task"></i> Liste tâches</a>
-        <a *ngIf="estAdmin" (click)="navigateTo('/taches/creer')"><i class="bi bi-plus-circle"></i> Nouvelle tâche</a>
+        <a (click)="navigateTo('/taches/liste')"><i class="bi bi-list-task"></i> Liste tâches</a>
+        <a (click)="navigateTo('/taches/creer')"><i class="bi bi-plus-circle"></i> Nouvelle tâche</a>
         <a (click)="navigateTo('/attribuer/tache')"><i class="bi bi-person-check"></i> Attribuer tâche</a>
       </div>
     </div>
@@ -54,7 +54,7 @@
       </a>
       <div class="submenu" *ngIf="isDropdownOpen['rapports']">
         <a *ngIf="estAdmin" (click)="navigateTo('/rapports/liste')"><i class="bi bi-list-task"></i> Liste Rapport</a>
-        <a (click)="navigateTo('/rapports/creer')"><i class="bi bi-plus-circle"></i> Nouvelle rapport</a>
+        <a *ngIf="estAdmin" (click)="navigateTo('/rapports/creer')"><i class="bi bi-plus-circle"></i> Nouvelle rapport</a>
         <a (click)="navigateTo('rappots/mes-rapports')"><i class="bi bi-plus-circle"></i> Mes Rapports</a>
       </div>
     </div>
